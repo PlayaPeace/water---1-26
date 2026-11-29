@@ -257,7 +257,13 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 let element = document.getElementById('t21-k-1k');
                 if (element) element.textContent = k1k;
 
-                let nJit1k = Number(k1k) + 1;
+				let nJit1k;
+				if (k1k!=0) {
+					nJit1k = Number(k1k)+1;
+				} else {
+					nJit1k = Number(k1k);
+				}
+                
                 element = document.getElementById('t21-njit-1k');
                 if (element) element.textContent = nJit1k;
             }
@@ -292,8 +298,14 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
                 let element = document.getElementById('t21-k-4k');
                 if (element) element.textContent = k4k;
+				
+				let nJit4k;
+				if (k4k!=0) {
+					nJit4k = Number(k4k)+1;
+				} else {
+					nJit4k = Number(k4k);
+				}
 
-                let nJit4k = Number(k4k) + 1;
                 element = document.getElementById('t21-njit-4k');
                 if (element) element.textContent = nJit4k;
             }
@@ -338,14 +350,14 @@ for (let elem = 0; elem < inputs.length; elem++) {
             }
 
             // Расчет U (Таблица 2.1)
-            if (numFloors && apt1k && apt2k && apt3k && apt4k && population && numSections) {
+            if (numFloors && apt1k !== undefined && apt2k !== undefined && apt3k !== undefined  && apt4k !== undefined  && population && numSections) {
                 U = Math.ceil((Number(apt1k) + Number(apt2k) + Number(apt3k) + Number(apt4k)) * Number(numFloors) * Number(numSections) * Number(population));
                 let element = document.getElementById('t21-u');
                 if (element) element.textContent = U;
             }
 
             // Расчет N (Таблица 2.2)
-            if (numFloors && apt1k && apt2k && apt3k && apt4k && dev1k && dev2k && dev3k && dev4k && numSections) {
+            if (numFloors && apt1k !== undefined  && apt2k !== undefined  && apt3k !== undefined  && apt4k !== undefined  && dev1k !== undefined  && dev2k !== undefined  && dev3k !== undefined  && dev4k !== undefined  && numSections) {
                 N = Math.ceil((Number(dev1k) * Number(apt1k) + Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k) + Number(dev4k) * Number(apt4k)) * Number(numFloors) * Number(numSections));
                 let element = document.getElementById('t22-n');
                 if (element) element.textContent = N;
