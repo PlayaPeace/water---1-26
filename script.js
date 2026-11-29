@@ -5,6 +5,7 @@ let hGInput; //Минимальный свободный напор H
 let outerSewerD;//Диаметр канализационного коллектора Д
 let buildingType;
 let numFloors;
+let floorHeight;
 let numSections;
 let population;
 let axesText;
@@ -12,23 +13,23 @@ let zPlInput;
 let basementHeightInput;
 let hPrInput;
 let lInput;
-let hGeomInput;
+//let hGeomInput;
 let hIlInput;
 let riserUInput;
 let riserNInput;
 
-let apt1k;
+let apt1k = 0;
 let apt2k;
 let apt3k;
-let apt4k;
-let k1k;
+let apt4k = 0;
+let k1k = 0;
 let k2k;
 let k3k;
-let k4k;
-let dev1k;
+let k4k = 0;
+let dev1k = 0;
 let dev2k;
 let dev3k;
-let dev4k;
+let dev4k = 0;
 
 let U;
 let N;
@@ -56,6 +57,7 @@ let iInlet;
 let hVvod;
 let hInletLoss;
 let hVodFinal;
+let hGeom;
 let hTr;
 let hVipusk;
 
@@ -117,6 +119,11 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 if (element) element.textContent = numFloors;
             }
 			
+			if (this.hasAttribute('data-floor-height')) {
+				floorHeight = this.value;
+				allValue('[data-floor-height]', floorHeight);
+			}
+			
 			if (this.hasAttribute('data-num-sections')) {
                 numSections = this.value;
                 allValue('[data-num-sections]', numSections);
@@ -173,10 +180,10 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 if (element) element.textContent = lInput;
             }
 
-            if (this.hasAttribute('data-h-geom-input')) {
-                hGeomInput = this.value;
-                allValue('[data-h-geom-input]', hGeomInput);
-            }
+            //if (this.hasAttribute('data-h-geom-input')) {
+            //    hGeomInput = this.value;
+            //    allValue('[data-h-geom-input]', hGeomInput);
+            //}
 
             if (this.hasAttribute('data-hIl-input')) {
                 hIlInput = this.value;
@@ -539,12 +546,18 @@ for (let elem = 0; elem < inputs.length; elem++) {
             }
 			
 			// Раздел 2.6.3 Требуемый напор и напор насосов
-			if (hGeomInput && hIlInput && hVodFinal !== undefined && hInletLoss !== undefined) {
-				let sumHIl = 5.0 + Number(hIlInput);
-				hTr = Number((Number(hGeomInput) + sumHIl + 20.0 + hVodFinal + 8.0 + hInletLoss).toFixed(2));
+			if (numFloors && floorHeight) {
+				let floorsVal = Number(String(numFloors).replace(',', '.'));
+				let floorHeightVal = Number(String(floorHeight).replace(',', '.'));
+				hGeom = Number((floorsVal * floorHeightVal + 0.8).toFixed(2));
+			}
+
+			if (hGeom !== undefined && hIlInput && hVodFinal !== undefined && hInletLoss !== undefined) {
+				let sumHIl = 5.0 + Number(String(hIlInput).replace(',', '.'));
+				hTr = Number((hGeom + sumHIl + 20.0 + hVodFinal + 8.0 + hInletLoss).toFixed(2));
 				let el = document.getElementById('htr-calc-text');
 				if (el) {
-					el.textContent = `${Number(hGeomInput).toFixed(2)} + ${sumHIl.toFixed(2)} + 20.00 + ${hVodFinal.toFixed(2)} + 8.00 + ${hInletLoss.toFixed(2)} = ${hTr.toFixed(2)}`;
+					el.textContent = `${hGeom.toFixed(2)} + ${sumHIl.toFixed(2)} + 20.00 + ${hVodFinal.toFixed(2)} + 8.00 + ${hInletLoss.toFixed(2)} = ${hTr.toFixed(2)}`;
 				}
 			}
 
