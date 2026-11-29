@@ -241,6 +241,46 @@ th, td {
 th {
     background-color: #f0f0f0;
 }
+
+.table-container.report-table-wrap {
+    display: block;
+    width: 100%;
+    margin: 10pt 0;
+}
+
+table.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-family: 'Times New Roman', serif;
+    font-size: 14pt;
+    color: #000;
+    background-color: #fff;
+}
+
+table.report-table.compact {
+    font-size: 12pt;
+}
+
+table.report-table td {
+    border: 1px solid #000;
+    padding: 6pt 4pt;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.15;
+    background-color: #fff;
+}
+
+table.report-table.compact td {
+    padding: 6pt 2pt;
+    white-space: nowrap;
+}
+
+table.report-table sub {
+    font-size: 0.68em;
+    line-height: 0;
+    vertical-align: sub;
+}
 .system-name {
     text-align: left;
 }
