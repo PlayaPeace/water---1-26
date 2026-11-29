@@ -18,8 +18,8 @@
 		<label>Количество секций в здании <input type="text" placeholder="1" data-num-sections></label>
 		<label>Заселенность чел/кв <input type="text" placeholder="4.95" data-population></label>
         <label>Размеры между крайними осями <input type="text" placeholder="1-18/А-Е (60,770 х 15,670)" data-axes></label>
-        <label>Пол 1 этажа выше планировки земли Z<sub>пл</sub> <input type="text" placeholder="0.5" data-z-pl></label>
-        <label>Высота -1 этажа (подвала) <input type="text" placeholder="2.80" data-basement-height></label>
+        <label>Высота расположения пола 1 этажа выше планировки земли Z<sub>пл</sub> <input type="text" placeholder="0.5" data-z-pl></label>
+        <label>Высота подвала <input type="text" placeholder="2.80" data-basement-height></label>
         <label>Глубина промерзания грунта H<sub>пр</sub> <input type="text" placeholder="1.4" data-h-pr></label>
         <label>Длина ввода l<sub>ввод</sub> <input type="text" placeholder="32.85" data-l-input></label>
         <label>Геометрическая высота H<sub>geom</sub> <input type="text" placeholder="41.00" data-h-geom-input></label>
@@ -259,7 +259,7 @@
         <canvas id="canvasHvvodBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где H<sub>пр.</sub> – расчетная глубина проникания в грунт нулевой температуры (глубина промерзания грунта), м;<br>
             0,3 – нормативное заглубление верха трубопровода относительно расчетной глубины нулевой изотермы, м;<br>
@@ -290,7 +290,7 @@
         <canvas id="canvasZosBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где Z<sub>пл.</sub> – отметка планировочной поверхности земли относительно пола первого этажа, м.
         </span>
@@ -405,7 +405,7 @@
         <canvas id="canvasNkvjit" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где N<sub>кв.жит.</sub> – расчетное количество жителей в квартире; К – количество жилых комнат в квартире.
         </span>
@@ -422,7 +422,7 @@
         <canvas id="canvasUbase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где U – количество водопотребителей;<br>
             n<sub>кв.</sub> – количество квартир определенного типа;<br>
@@ -495,7 +495,7 @@
         <canvas id="canvasNbase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где N – количество санитарно-технических приборов;<br>
             n<sub>пр.</sub> – количество приборов в одной квартире.
@@ -558,7 +558,7 @@
         <canvas id="canvasQutotBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>tot</sup><sub>U,m</sub> – расчетный расход воды (общий или холодной) потребителем в средние сутки, м³/сут;<br>
             q<sup>tot</sup><sub>U</sub> – расход воды общий потребителем в сутки (смену) наибольшего водопотребления, принимаемый по таблице А.2 [1], л/сут.
@@ -583,7 +583,7 @@
         <canvas id="canvasQucBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>c</sup><sub>U,m</sub> – расчетный расход воды холодной потребителем в средние сутки, м³/сут.; q<sup>h</sup><sub>U</sub> – расход воды горячей потребителем в сутки (смену) наибольшего водопотребления, принимаемый по таблице А.2 [1], л/сут.
         </span>
@@ -612,7 +612,7 @@
         <canvas id="canvasQTtotBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>tot</sup><sub>T</sub> – среднечасовой расход воды общий, м³/ч; T – период водопотребления, ч.
         </span>
@@ -636,7 +636,7 @@
         <canvas id="canvasQTcBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>c</sup><sub>T</sub> – среднечасовой расход воды холодной, м³/ч.
         </span>
@@ -665,7 +665,7 @@
         <canvas id="canvasPtotBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где P<sup>tot</sup> – вероятность действия санитарно-технических приборов на общее водоснабжение;<br>
             q<sup>tot</sup><sub>hr,U</sub> – расчетный расход воды общий потребителем в час наибольшего водопотребления, принимаемый по таблице А.2 [1], л/ч;<br>
@@ -691,7 +691,7 @@
         <canvas id="canvasPcBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где P<sup>c</sup> – вероятность действия санитарно-технических приборов на холодное водоснабжение;<br>
             q<sup>h</sup><sub>hr,U</sub> – расчетный расход воды горячей потребителем в час наибольшего водопотребления, принимаемый по таблице А.2 [1], л/ч;<br>
@@ -729,7 +729,7 @@
         <canvas id="canvasQtotBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>tot</sup> – максимальный расчетный расход воды общий, л/с.
         </span>
@@ -753,7 +753,7 @@
         <canvas id="canvasQcBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>c</sup> – максимальный расчетный расход воды холодной, л/с.
         </span>
@@ -782,7 +782,7 @@
         <canvas id="canvasPhrtotBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где P<sup>tot</sup><sub>hr</sub> – вероятность использования санитарно-технических приборов (возможность подачи прибором нормированного часового расхода воды) в течение расчетного часа на общее водоснабжение;<br>
             q<sup>tot</sup><sub>0,hr</sub> – расход воды общий санитарно-техническим прибором, принимаемый по таблице А.2 СП [1], л/ч.
@@ -807,7 +807,7 @@
         <canvas id="canvasPhrcBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где P<sup>c</sup><sub>hr</sub> – вероятность использования санитарно-технических приборов (возможность подачи прибором нормированного часового расхода воды) в течение расчетного часа на холодное водоснабжение;<br>
             q<sup>c</sup><sub>0,hr</sub> – расход воды холодной санитарно-техническим прибором, принимаемый по таблице А.2 [1], л/ч.
@@ -844,7 +844,7 @@
         <canvas id="canvasQhrtotBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>tot</sup><sub>hr</sub> – максимальный часовой расход воды общий, м³/ч.
         </span>
@@ -868,7 +868,7 @@
         <canvas id="canvasQhrcBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>c</sup><sub>hr</sub> – максимальный часовой расход воды холодной, м³/ч.
         </span>
@@ -1129,7 +1129,7 @@
         <canvas id="canvasHvodBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где S – гидравлическое сопротивление счетчика, принимаемое согласно таблице 12.1 [1].
         </span>
@@ -1174,7 +1174,7 @@
         <canvas id="canvasHtrBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где Н<sub>geom</sub> – геометрическая высота расположения диктующего санитарного-технического прибора над точкой подключения, м вод. ст.;<br>
             ∑Н<sub>il</sub> = Н<sub>1</sub> + Н<sub>2</sub> – сумма потерь напора на всех участках трубопровода диктующего направления, м вод. ст.:<br>
@@ -1199,7 +1199,7 @@
         <canvas id="canvasHnasBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где Н<sub>гар.</sub> = <span id="h-g-text-2"></span> м вод. ст. – гарантированный напор в точке подключения к наружной городской сети холодного водоснабжения.
         </span>
@@ -1399,7 +1399,7 @@
         <canvas id="canvasHvipuskBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где Н<sub>пр.</sub> – расчетная глубина проникания в грунт нулевой температуры (глубина промерзания грунта), м;<br>
             a – величина уменьшения глубины заложения, принимаемая равной 0,3 м для труб диаметром до 500 мм и 0,5 м для труб большего диаметра.
@@ -1434,7 +1434,7 @@
         <canvas id="canvasZlBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где Z<sub>пл.</sub> – отметка планировочной поверхности земли относительно пола первого этажа, м.
         </span>
@@ -1479,7 +1479,7 @@
         <canvas id="canvasQsBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где q<sup>s</sup> – максимальный расчетный расход стоков, л/с;<br>
             q<sup>tot</sup> – максимальный секундный расход сточных вод, приходящийся на стояк с наибольшим количеством присоединенных сантехнических приборов, л/с;<br>
@@ -1584,7 +1584,7 @@
         <canvas id="canvasSelfClean" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где V – средняя скорость движения сточных вод, м/с;<br>
             h – высота наполнения трубопровода сточной жидкостью, м;<br>
@@ -1713,7 +1713,7 @@
         <canvas id="canvasHnapBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где d – внутренний диаметр трубопровода, м.
         </span>
@@ -1757,7 +1757,7 @@
         <canvas id="canvasZlkBase" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-normal">
+    <p class="mso-normal no-indent">
         <span class="text-content">
             где Z<sub>л,н</sub> – отметка лотка в начале участка, м.
         </span>
@@ -1835,37 +1835,37 @@
         <span class="chapter-title">БИБЛИОГРАФИЧЕСКИЙ СПИСОК</span>
     </h1>
 
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             1. СП 30.13330.2020. Внутренний водопровод и канализация зданий: свод правил: актуализированная редакция СНиП 2.04.01-85*: утв. приказом Минстроя России от 30.12.2020 № 920/пр (с изменениями № 1–5). — Москва: Минстрой России, 2020.
         </span>
     </p>
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             2. СП 31.13330.2021. Водоснабжение. Наружные сети и сооружения: свод правил: актуализированная редакция СНиП 2.04.02-84*: утв. приказом Минстроя России от 27.12.2021 № 1016/пр (с изменениями № 1, 2). — Москва: Минстрой России, 2021.
         </span>
     </p>
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             3. СП 32.13330.2018. Канализация. Наружные сети и сооружения: свод правил: актуализированная редакция СНиП 2.04.03-85: утв. приказом Минстроя России от 25.12.2018 № 860/пр (с изменениями № 1–5). — Москва: Минстрой России, 2018.
         </span>
     </p>
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             4. СП 73.13330.2016. Внутренние санитарно-технические системы зданий: свод правил: актуализированная редакция СНиП 3.05.01-85: утв. приказом Минстроя России от 30.09.2016 № 689/пр (с изменениями № 1–3). — Москва: Минстрой России, 2016.
         </span>
     </p>
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             5. Шевелев, Ф. А. Таблицы для гидравлического расчета водопроводных труб : справочное пособие / Ф. А. Шевелев, А. Ф. Шевелев. — 8-е изд., перераб. и доп. — Москва : Бастет, 2008. — 350 с.
         </span>
     </p>
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             6. Лукиных, А. А. Таблицы для гидравлического расчета канализационных сетей и дюкеров по формуле академика Н. Н. Павловского : справочное пособие / А. А. Лукиных, Н. А. Лукиных. — 8-е изд. — Москва : Бастет, 2014. — 424 с.
         </span>
     </p>
-    <p class="mso-normal no-indent">
+    <p class="mso-normal">
         <span class="text-content">
             7. Проектирование систем внутреннего водоснабжения и водоотведения жилого здания : методические указания к выполнению курсовой работы/проекта / сост.: И. А. Гульшин, Р. В. Ефремов, Р. Е. Хургин ; Национальный исследовательский Московский государственный строительный университет. — Москва: Издательство МИСИ – МГСУ, 2024. — URL: http://lib.mgsu.ru. — Текст: электронный.
         </span>
