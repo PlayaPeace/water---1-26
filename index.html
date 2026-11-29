@@ -40,6 +40,12 @@
                 </tr>
             </thead>
             <tbody>
+				<tr>
+                    <td>1-к</td>
+                    <td><input type="text" placeholder="0" data-apt-1k></td>
+                    <td><input type="text" placeholder="0" data-k-1k></td>
+                    <td><input type="text" placeholder="0" data-dev-1k></td>
+                </tr>
                 <tr>
                     <td>2-к</td>
                     <td><input type="text" placeholder="4" data-apt-2k></td>
@@ -51,6 +57,12 @@
                     <td><input type="text" placeholder="4" data-apt-3k></td>
                     <td><input type="text" placeholder="3" data-k-3k></td>
                     <td><input type="text" placeholder="3" data-dev-3k></td>
+                </tr>
+				<tr>
+                    <td>4-к</td>
+                    <td><input type="text" placeholder="0" data-apt-4k></td>
+                    <td><input type="text" placeholder="0" data-k-4k></td>
+                    <td><input type="text" placeholder="0" data-dev-4k></td>
                 </tr>
             </tbody>
         </table>
@@ -424,35 +436,47 @@
     </p>
 
     <p class="mso-heading">Таблица 2.1. Расчет количества водопотребителей</p>
-    <div class="table-container">
-        <table>
-            <tr>
-                <td rowspan="2">n<sub>эт.</sub></td>
-                <td colspan="2">n<sub>кв.</sub></td>
-                <td colspan="2">K</td>
-                <td colspan="2">N<sub>кв.жит.</sub></td>
-                <td rowspan="2">U</td>
-            </tr>
-            <tr>
-                <td>2-к</td>
-                <td>3-к</td>
-                <td>2-к</td>
-                <td>3-к</td>
-                <td>2-к</td>
-                <td>3-к</td>
-            </tr>
-            <tr>
-                <td><span id="t21-floors"></span></td>
-                <td><span id="t21-apt-2k"></span></td>
-                <td><span id="t21-apt-3k"></span></td>
-                <td><span id="t21-k-2k"></span></td>
-                <td><span id="t21-k-3k"></span></td>
-                <td><span id="t21-njit-2k"></span></td>
-                <td><span id="t21-njit-3k"></span></td>
-                <td><span id="t21-u"></span></td>
-            </tr>
-        </table>
-    </div>
+<div class="table-container">
+    <table>
+        <tr>
+            <td rowspan="2">n<sub>эт.</sub></td>
+            <td colspan="4">n<sub>кв.</sub></td>
+            <td colspan="4">K</td>
+            <td colspan="4">N<sub>кв.жит.</sub></td>
+            <td rowspan="2">U</td>
+        </tr>
+        <tr>
+            <td>1-к</td>
+            <td>2-к</td>
+            <td>3-к</td>
+            <td>4-к</td>
+            <td>1-к</td>
+            <td>2-к</td>
+            <td>3-к</td>
+            <td>4-к</td>
+            <td>1-к</td>
+            <td>2-к</td>
+            <td>3-к</td>
+            <td>4-к</td>
+        </tr>
+        <tr>
+            <td><span id="t21-floors"></span></td>
+            <td><span id="t21-apt-1k"></span></td>
+            <td><span id="t21-apt-2k"></span></td>
+            <td><span id="t21-apt-3k"></span></td>
+            <td><span id="t21-apt-4k"></span></td>
+            <td><span id="t21-k-1k"></span></td>
+            <td><span id="t21-k-2k"></span></td>
+            <td><span id="t21-k-3k"></span></td>
+            <td><span id="t21-k-4k"></span></td>
+            <td><span id="t21-njit-1k"></span></td>
+            <td><span id="t21-njit-2k"></span></td>
+            <td><span id="t21-njit-3k"></span></td>
+            <td><span id="t21-njit-4k"></span></td>
+            <td><span id="t21-u"></span></td>
+        </tr>
+    </table>
+</div>
 
     <h3 class="subchapter-heading-0">
         <span class="chapter-number">2.4.2</span>
@@ -484,30 +508,38 @@
     </p>
 
     <p class="mso-heading">Таблица 2.2. Расчет количества санитарно-технических приборов</p>
-    <div class="table-container">
-        <table>
-            <tr>
-                <td rowspan="2">n<sub>эт.</sub></td>
-                <td colspan="2">n<sub>кв.</sub></td>
-                <td colspan="2">n<sub>пр.</sub></td>
-                <td rowspan="2">N</td>
-            </tr>
-            <tr>
-                <td>2-к</td>
-                <td>3-к</td>
-                <td>2-к</td>
-                <td>3-к</td>
-            </tr>
-            <tr>
-                <td><span id="t22-floors"></span></td>
-                <td><span id="t22-apt-2k"></span></td>
-                <td><span id="t22-apt-3k"></span></td>
-                <td><span id="t22-dev-2k"></span></td>
-                <td><span id="t22-dev-3k"></span></td>
-                <td><span id="t22-n"></span></td>
-            </tr>
-        </table>
-    </div>
+	<div class="table-container">
+		<table>
+			<tr>
+				<td rowspan="2">n<sub>эт.</sub></td>
+				<td colspan="4">n<sub>кв.</sub></td>
+				<td colspan="4">n<sub>пр.</sub></td>
+				<td rowspan="2">N</td>
+			</tr>
+			<tr>
+				<td>1-к</td>
+				<td>2-к</td>
+				<td>3-к</td>
+				<td>4-к</td>
+				<td>1-к</td>
+				<td>2-к</td>
+				<td>3-к</td>
+				<td>4-к</td>
+			</tr>
+			<tr>
+				<td><span id="t22-floors"></span></td>
+				<td><span id="t22-apt-1k"></span></td>
+				<td><span id="t22-apt-2k"></span></td>
+				<td><span id="t22-apt-3k"></span></td>
+				<td><span id="t22-apt-4k"></span></td>
+				<td><span id="t22-dev-1k"></span></td>
+				<td><span id="t22-dev-2k"></span></td>
+				<td><span id="t22-dev-3k"></span></td>
+				<td><span id="t22-dev-4k"></span></td>
+				<td><span id="t22-n"></span></td>
+			</tr>
+		</table>
+	</div>
 
     <h3 class="subchapter-heading-0">
         <span class="chapter-number">2.4.3</span>
