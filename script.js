@@ -332,13 +332,13 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
             // Расчет U (Таблица 2.1)
             if (numFloors && apt1k && apt2k && apt3k && apt4k && population && numSections) {
-                U = Math.ceil((Number(apt1k) + Number(apt2k) + Number(apt3k) Number(apt4k)) * Number(numFloors) * Number(numSections) * Number(population));
+                U = Math.ceil((Number(apt1k) + Number(apt2k) + Number(apt3k) + Number(apt4k)) * Number(numFloors) * Number(numSections) * Number(population));
                 let element = document.getElementById('t21-u');
                 if (element) element.textContent = U;
             }
 
             // Расчет N (Таблица 2.2)
-            if (numFloors && apt1k && apt2k && apt3k && apt4k && dev2k && dev3k && numSections) {
+            if (numFloors && apt1k && apt2k && apt3k && apt4k && dev1k && dev2k && dev3k && dev4k && numSections) {
                 N = Math.ceil((Number(dev1k) * Number(apt1k) + Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k) + Number(dev4k) * Number(apt4k)) * Number(numFloors) * Number(numSections));
                 let element = document.getElementById('t22-n');
                 if (element) element.textContent = N;
