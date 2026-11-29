@@ -6,6 +6,7 @@ let outerSewerD;//Диаметр канализационного коллект
 let buildingType;
 let numFloors;
 let numSections;
+let population;
 let axesText;
 let zPlInput;
 let basementHeightInput;
@@ -117,6 +118,15 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 //30.11 add
                 let element = document.getElementById('data-num-sections');
                 if (element) element.textContent = numSections;
+            }
+			
+			if (this.hasAttribute('data-population')) {
+                population = this.value;
+                allValue('[data-population]', population);
+
+                //30.11 add
+                let element = document.getElementById('data-population');
+                if (element) element.textContent = population;
             }
 
             if (this.hasAttribute('data-axes')) {
@@ -261,10 +271,8 @@ for (let elem = 0; elem < inputs.length; elem++) {
             }
 
             // Расчет U (Таблица 2.1)
-            if (numFloors && apt2k && apt3k && k2k && k3k) {
-                //let nJit2k = Number(k2k) + 1;
-                //let nJit3k = Number(k3k) + 1;
-                U = Math.ceil(Number(apt2k) + Number(apt3k)) * Number(numFloors) * Number(numSections);
+            if (numFloors && apt2k && apt3k && population) {
+                U = Math.ceil(Number(apt2k) + Number(apt3k)) * Number(numFloors) * Number(numSections) * Number(population);
                 let element = document.getElementById('t21-u');
                 if (element) element.textContent = U;
             }
