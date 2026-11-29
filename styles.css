@@ -193,20 +193,9 @@ label {
     margin: 6pt 0;
 }
 
-.formula-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    margin: 8pt 0;
-    font-family: 'Times New Roman', serif;
-    font-size: 14pt;
-    line-height: 1.5;
-}
-
-.formula-num {
-    position: absolute;
-    right: 0;
+.mso-heading img {
+    display: inline-block;
+    margin: 0 auto;
 }
 
 .container {
