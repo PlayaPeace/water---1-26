@@ -537,15 +537,16 @@ for (let elem = 0; elem < inputs.length; elem++) {
                     if (refinedBlock) refinedBlock.style.display = 'none';
                 }
             }
-
-            // Раздел 2.6.3 Требуемый напор и напор насосов
-            if (hGeomInput && hIlInput && hVodFinal !== undefined && hInletLoss !== undefined) {
-                hTr = Number((Number(hGeomInput) + Number(hIlInput) + 20.0 + hVodFinal + 8.0 + hInletLoss).toFixed(2));
-                let el = document.getElementById('htr-calc-text');
-                if (el) {
-                    el.textContent = `${Number(hGeomInput).toFixed(2)} + ${Number(hIlInput).toFixed(2)} + 20.00 + ${hVodFinal.toFixed(2)} + 8.00 + ${hInletLoss.toFixed(2)} = ${hTr.toFixed(2)}`;
-                }
-            }
+			
+			// Раздел 2.6.3 Требуемый напор и напор насосов
+			if (hGeomInput && hIlInput && hVodFinal !== undefined && hInletLoss !== undefined) {
+				let sumHIl = 5.0 + Number(hIlInput);
+				hTr = Number((Number(hGeomInput) + sumHIl + 20.0 + hVodFinal + 8.0 + hInletLoss).toFixed(2));
+				let el = document.getElementById('htr-calc-text');
+				if (el) {
+					el.textContent = `${Number(hGeomInput).toFixed(2)} + ${sumHIl.toFixed(2)} + 20.00 + ${hVodFinal.toFixed(2)} + 8.00 + ${hInletLoss.toFixed(2)} = ${hTr.toFixed(2)}`;
+				}
+			}
 
             if (hTr !== undefined && hGInput !== undefined) {
                 let hNas = Number((hTr - Number(hGInput)).toFixed(2));
