@@ -12,17 +12,13 @@ let zPlInput;
 let basementHeightInput;
 let hPrInput;
 let lInput;
-let hGeomInput;
-let hIlInput;
+let floorHeight;
+let h2Input;
 let riserUInput;
 let riserNInput;
 
-let apt2k;
-let apt3k;
-let k2k;
-let k3k;
-let dev2k;
-let dev3k;
+let apt1k = '0', apt2k = '0', apt3k = '0', apt4k = '0';
+let dev1k = '0', dev2k = '0', dev3k = '0', dev4k = '0';
 
 let U;
 let N;
@@ -50,8 +46,28 @@ let iInlet;
 let hVvod;
 let hInletLoss;
 let hVodFinal;
+let hGeom;
+let sumHIl;
 let hTr;
 let hVipusk;
+
+function parseNum(val) {
+    if (val === undefined || val === null) return NaN;
+    const str = String(val).trim().replace(',', '.');
+    if (str === '') return NaN;
+    return Number(str);
+}
+
+function sectionsToText(n) {
+    const map = {
+        1: 'односекционный',
+        2: 'двухсекционный',
+        3: 'трехсекционный',
+        4: 'четырехсекционный',
+        5: 'пятисекционный'
+    };
+    return map[n] || `${n}-секционный`;
+}
 
 let hiddenFormulaCont;
 let formulaCont;
@@ -111,21 +127,27 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 if (element) element.textContent = numFloors;
             }
 			
-			if (this.hasAttribute('data-num-sections')) {
+            if (this.hasAttribute('data-num-sections')) {
                 numSections = this.value;
                 allValue('[data-num-sections]', numSections);
 
-                //30.11 add
-                let element = document.getElementById('data-num-sections');
+                let element = document.getElementById('t21-sections');
                 if (element) element.textContent = numSections;
+
+                element = document.getElementById('t22-sections');
+                if (element) element.textContent = numSections;
+
+                if (!buildingType && !Number.isNaN(parseNum(numSections))) {
+                    let typeEl = document.getElementById('building-type-text');
+                    if (typeEl) typeEl.textContent = sectionsToText(parseNum(numSections));
+                }
             }
-			
-			if (this.hasAttribute('data-population')) {
+
+            if (this.hasAttribute('data-population')) {
                 population = this.value;
                 allValue('[data-population]', population);
 
-                //30.11 add
-                let element = document.getElementById('data-population');
+                let element = document.getElementById('t21-u0');
                 if (element) element.textContent = population;
             }
 
@@ -175,14 +197,14 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 if (element) element.textContent = lInput;
             }
 
-            if (this.hasAttribute('data-h-geom-input')) {
-                hGeomInput = this.value;
-                allValue('[data-h-geom-input]', hGeomInput);
+            if (this.hasAttribute('data-floor-height')) {
+                floorHeight = this.value;
+                allValue('[data-floor-height]', floorHeight);
             }
 
-            if (this.hasAttribute('data-hIl-input')) {
-                hIlInput = this.value;
-                allValue('[data-hIl-input]', hIlInput);
+            if (this.hasAttribute('data-h2-input')) {
+                h2Input = this.value;
+                allValue('[data-h2-input]', h2Input);
             }
 
             if (this.hasAttribute('data-riser-u')) {
@@ -199,6 +221,17 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
                 let element = document.getElementById('riser-n-out');
                 if (element) element.textContent = riserNInput;
+            }
+
+            if (this.hasAttribute('data-apt-1k')) {
+                apt1k = this.value;
+                allValue('[data-apt-1k]', apt1k);
+
+                let element = document.getElementById('t21-apt-1k');
+                if (element) element.textContent = apt1k;
+
+                element = document.getElementById('t22-apt-1k');
+                if (element) element.textContent = apt1k;
             }
 
             if (this.hasAttribute('data-apt-2k')) {
@@ -223,28 +256,23 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 if (element) element.textContent = apt3k;
             }
 
-            if (this.hasAttribute('data-k-2k')) {
-                k2k = this.value;
-                allValue('[data-k-2k]', k2k);
+            if (this.hasAttribute('data-apt-4k')) {
+                apt4k = this.value;
+                allValue('[data-apt-4k]', apt4k);
 
-                let element = document.getElementById('t21-k-2k');
-                if (element) element.textContent = k2k;
+                let element = document.getElementById('t21-apt-4k');
+                if (element) element.textContent = apt4k;
 
-                let nJit2k = Number(k2k) + 1;
-                element = document.getElementById('t21-njit-2k');
-                if (element) element.textContent = nJit2k;
+                element = document.getElementById('t22-apt-4k');
+                if (element) element.textContent = apt4k;
             }
 
-            if (this.hasAttribute('data-k-3k')) {
-                k3k = this.value;
-                allValue('[data-k-3k]', k3k);
+            if (this.hasAttribute('data-dev-1k')) {
+                dev1k = this.value;
+                allValue('[data-dev-1k]', dev1k);
 
-                let element = document.getElementById('t21-k-3k');
-                if (element) element.textContent = k3k;
-
-                let nJit3k = Number(k3k) + 1;
-                element = document.getElementById('t21-njit-3k');
-                if (element) element.textContent = nJit3k;
+                let element = document.getElementById('t22-dev-1k');
+                if (element) element.textContent = dev1k;
             }
 
             if (this.hasAttribute('data-dev-2k')) {
@@ -263,23 +291,44 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 if (element) element.textContent = dev3k;
             }
 
+            if (this.hasAttribute('data-dev-4k')) {
+                dev4k = this.value;
+                allValue('[data-dev-4k]', dev4k);
+
+                let element = document.getElementById('t22-dev-4k');
+                if (element) element.textContent = dev4k;
+            }
+
             // Отметка подвала (-1 этажа)
-            if (zPlInput !== undefined && basementHeightInput !== undefined) {
-                let basementElev = -(Number(zPlInput) + Number(basementHeightInput));
+            if (!Number.isNaN(parseNum(zPlInput)) && !Number.isNaN(parseNum(basementHeightInput))) {
+                let basementElev = -(parseNum(zPlInput) + parseNum(basementHeightInput));
                 let element = document.getElementById('basement-elev');
                 if (element) element.textContent = basementElev.toFixed(3);
             }
 
+            // Автоматический расчет H_geom = n_эт * h_эт + 0.8
+            if (!Number.isNaN(parseNum(numFloors)) && !Number.isNaN(parseNum(floorHeight))) {
+                hGeom = Number((parseNum(numFloors) * parseNum(floorHeight) + 0.8).toFixed(2));
+                let el = document.getElementById('hgeom-text');
+                if (el) el.textContent = hGeom.toFixed(2);
+            }
+
             // Расчет U (Таблица 2.1)
-            if (numFloors && apt2k && apt3k && population) {
-                U = Math.ceil(Number(apt2k) + Number(apt3k)) * Number(numFloors) * Number(numSections) * Number(population);
+            let totalApts = (parseNum(apt1k) || 0) + (parseNum(apt2k) || 0) + (parseNum(apt3k) || 0) + (parseNum(apt4k) || 0);
+            if (!Number.isNaN(parseNum(numFloors)) && !Number.isNaN(parseNum(numSections)) && !Number.isNaN(parseNum(population)) && totalApts > 0) {
+                U = Math.ceil(totalApts * parseNum(numFloors) * parseNum(numSections) * parseNum(population));
                 let element = document.getElementById('t21-u');
                 if (element) element.textContent = U;
             }
 
             // Расчет N (Таблица 2.2)
-            if (numFloors && apt2k && apt3k && dev2k && dev3k) {
-                N = Math.ceil((Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k)) * Number(numFloors) * Number(numSections));
+            let totalDevPerFloorSection =
+                (parseNum(dev1k) || 0) * (parseNum(apt1k) || 0) +
+                (parseNum(dev2k) || 0) * (parseNum(apt2k) || 0) +
+                (parseNum(dev3k) || 0) * (parseNum(apt3k) || 0) +
+                (parseNum(dev4k) || 0) * (parseNum(apt4k) || 0);
+            if (!Number.isNaN(parseNum(numFloors)) && !Number.isNaN(parseNum(numSections)) && totalDevPerFloorSection > 0) {
+                N = Math.ceil(totalDevPerFloorSection * parseNum(numFloors) * parseNum(numSections));
                 let element = document.getElementById('t22-n');
                 if (element) element.textContent = N;
             }
@@ -312,8 +361,8 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 el = document.getElementById('t3-b1-qt');
                 if (el) el.textContent = qB1mh.toFixed(2);
 
-                el = document.getElementById('meter-qt-tot');
-                if (el) el.textContent = qB0mh.toFixed(2);
+                let formulaMeterQtTotText = `q^{\\text{tot}}_{T} = ${qB0mh.toFixed(2)} \\text{ м³/ч}`;
+                calculate(formulaMeterQtTotText, 'hiddenFormulaMeterQtTot', 'formulaMeterQtTot', 'canvasMeterQtTot');
             }
 
             // Разделы 2.4.5 и 2.4.6 (по ТЗ заказчика: в 2.10 и 2.11 в знаменателе 0,2)
@@ -330,10 +379,11 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 NP1 = Number((N * Psb0).toFixed(3));
                 NP2 = Number((N * Psb1).toFixed(3));
 
-                let el = document.getElementById('np-tot-calc');
-                if (el) el.textContent = `${N} · ${Psb0} = ${NP1}`;
-                el = document.getElementById('np-c-calc');
-                if (el) el.textContent = `${N} · ${Psb1} = ${NP2}`;
+                let formulaNpTotCalcText = `NP^{\\text{tot}} = ${N} \\cdot ${Psb0} = ${NP1}`;
+                calculate(formulaNpTotCalcText, 'hiddenFormulaNpTotCalc', 'formulaNpTotCalc', 'canvasNpTotCalc');
+
+                let formulaNpCCalcText = `NP^{\\text{c}} = ${N} \\cdot ${Psb1} = ${NP2}`;
+                calculate(formulaNpCCalcText, 'hiddenFormulaNpCCalc', 'formulaNpCCalc', 'canvasNpCCalc');
 
                 let a1 = findAlphaByNP(NP1);
                 let a2 = findAlphaByNP(NP2);
@@ -341,10 +391,11 @@ for (let elem = 0; elem < inputs.length; elem++) {
                     a1 = Number(a1.toFixed(3));
                     a2 = Number(a2.toFixed(3));
 
-                    el = document.getElementById('alpha-tot-val');
-                    if (el) el.textContent = a1;
-                    el = document.getElementById('alpha-c-val');
-                    if (el) el.textContent = a2;
+                    let formulaAlphaTotText = `\\alpha^{\\text{tot}} = ${a1}`;
+                    calculate(formulaAlphaTotText, 'hiddenFormulaAlphaTot', 'formulaAlphaTot', 'canvasAlphaTot');
+
+                    let formulaAlphaCText = `\\alpha^{\\text{c}} = ${a2}`;
+                    calculate(formulaAlphaCText, 'hiddenFormulaAlphaC', 'formulaAlphaC', 'canvasAlphaC');
 
                     qb0s = Number((5 * 0.3 * a1).toFixed(2));
                     qb1s = Number((5 * 0.2 * a2).toFixed(2));
@@ -355,7 +406,7 @@ for (let elem = 0; elem < inputs.length; elem++) {
                     let formulaQcCalcText = `q^{\\text{c}} = 5 \\cdot 0.2 \\cdot ${a2} = ${qb1s} \\text{ [л/с]}`;
                     calculate(formulaQcCalcText, 'hiddenFormulaQcCalc', 'formulaQcCalc', 'canvasQcCalc');
 
-                    el = document.getElementById('t3-b0-q');
+                    let el = document.getElementById('t3-b0-q');
                     if (el) el.textContent = qb0s.toFixed(2);
                     el = document.getElementById('t3-b1-q');
                     if (el) el.textContent = qb1s.toFixed(2);
@@ -373,10 +424,11 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 NP3 = Number((N * Phb0).toFixed(3));
                 NP4 = Number((N * Phb1).toFixed(3));
 
-                el = document.getElementById('nphr-tot-calc');
-                if (el) el.textContent = `${N} · ${Phb0} = ${NP3}`;
-                el = document.getElementById('nphr-c-calc');
-                if (el) el.textContent = `${N} · ${Phb1} = ${NP4}`;
+                let formulaNphrTotCalcText = `NP^{\\text{tot}}_{hr} = ${N} \\cdot ${Phb0} = ${NP3}`;
+                calculate(formulaNphrTotCalcText, 'hiddenFormulaNphrTotCalc', 'formulaNphrTotCalc', 'canvasNphrTotCalc');
+
+                let formulaNphrCCalcText = `NP^{\\text{c}}_{hr} = ${N} \\cdot ${Phb1} = ${NP4}`;
+                calculate(formulaNphrCCalcText, 'hiddenFormulaNphrCCalc', 'formulaNphrCCalc', 'canvasNphrCCalc');
 
                 let a3 = findAlphaByNP(NP3);
                 let a4 = findAlphaByNP(NP4);
@@ -384,10 +436,11 @@ for (let elem = 0; elem < inputs.length; elem++) {
                     a3 = Number(a3.toFixed(3));
                     a4 = Number(a4.toFixed(3));
 
-                    el = document.getElementById('alphahr-tot-val');
-                    if (el) el.textContent = a3;
-                    el = document.getElementById('alphahr-c-val');
-                    if (el) el.textContent = a4;
+                    let formulaAlphahrTotText = `\\alpha^{\\text{tot}}_{hr} = ${a3}`;
+                    calculate(formulaAlphahrTotText, 'hiddenFormulaAlphahrTot', 'formulaAlphahrTot', 'canvasAlphahrTot');
+
+                    let formulaAlphahrCText = `\\alpha^{\\text{c}}_{hr} = ${a4}`;
+                    calculate(formulaAlphahrCText, 'hiddenFormulaAlphahrC', 'formulaAlphahrC', 'canvasAlphahrC');
 
                     qb0h = Number((0.005 * 300 * a3).toFixed(2));
                     qb1h = Number((0.005 * 200 * a4).toFixed(2));
@@ -398,7 +451,7 @@ for (let elem = 0; elem < inputs.length; elem++) {
                     let formulaQhrcCalcText = `q^{\\text{c}}_{hr} = 0.005 \\cdot 200 \\cdot ${a4} = ${qb1h} \\text{ м³/ч}`;
                     calculate(formulaQhrcCalcText, 'hiddenFormulaQhrcCalc', 'formulaQhrcCalc', 'canvasQhrcCalc');
 
-                    el = document.getElementById('t3-b0-qhr');
+                    let el = document.getElementById('t3-b0-qhr');
                     if (el) el.textContent = qb0h.toFixed(2);
                     el = document.getElementById('t3-b1-qhr');
                     if (el) el.textContent = qb1h.toFixed(2);
@@ -435,23 +488,26 @@ for (let elem = 0; elem < inputs.length; elem++) {
             }
 
             // Раздел 2.2 Устройство ввода (формулы 2.1 и 2.2)
-            if (hPrInput && dInletM) {
-                hVvod = Number((Number(hPrInput) + 0.3 + dInletM / 2).toFixed(2));
-                let formulaHvvodCalcText = `H_{\\text{ввод}} = ${hPrInput} + 0.3 + \\frac{${dInletM}}{2} = ${hVvod} \\text{ [м]}`;
+            let hPrVal = parseNum(hPrInput);
+            if (!Number.isNaN(hPrVal) && dInletM) {
+                hVvod = Number((hPrVal + 0.3 + dInletM / 2).toFixed(2));
+                let formulaHvvodCalcText = `H_{\\text{ввод}} = ${hPrVal} + 0.3 + \\frac{${dInletM}}{2} = ${hVvod} \\text{ [м]}`;
                 calculate(formulaHvvodCalcText, 'hiddenFormulaHvvodCalc', 'formulaHvvodCalc', 'canvasHvvodCalc');
             }
 
-            if (zPlInput !== undefined && hVvod !== undefined) {
-                let zOs = Number((-Number(zPlInput) - hVvod).toFixed(2));
-                let formulaZosCalcText = `Z_{\\text{ось}} = -${zPlInput} - ${hVvod} = ${zOs} \\text{ [м]}`;
+            let zPlVal = parseNum(zPlInput);
+            if (!Number.isNaN(zPlVal) && hVvod !== undefined) {
+                let zOs = Number((-zPlVal - hVvod).toFixed(2));
+                let formulaZosCalcText = `Z_{\\text{ось}} = -${zPlVal} - ${hVvod} = ${zOs} \\text{ [м]}`;
                 calculate(formulaZosCalcText, 'hiddenFormulaZosCalc', 'formulaZosCalc', 'canvasZosCalc');
             }
 
             // Потери напора на вводе (2.6.1)
-            if (lInput && iInlet !== undefined) {
-                hInletLoss = Number((Number(lInput) * iInlet).toFixed(2));
-                let el = document.getElementById('inlet-loss-calc');
-                if (el) el.textContent = `${lInput} · ${iInlet.toFixed(3)} = ${hInletLoss.toFixed(2)}`;
+            let lVal = parseNum(lInput);
+            if (!Number.isNaN(lVal) && iInlet !== undefined) {
+                hInletLoss = Number((lVal * iInlet).toFixed(2));
+                let formulaInletLossCalcText = `H_{l}^{\\text{ввод}} = ${lVal} \\cdot ${iInlet.toFixed(3)} = ${hInletLoss.toFixed(2)} \\text{ м вод. ст.}`;
+                calculate(formulaInletLossCalcText, 'hiddenFormulaInletLossCalc', 'formulaInletLossCalc', 'canvasInletLossCalc');
             }
 
             // Раздел 2.6.2 Общедомовой счетчик (порог 2.5 м вод. ст.)
@@ -463,48 +519,54 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 let el = document.getElementById('meter-first-d');
                 if (el) el.textContent = meterRes.firstD;
 
-                el = document.getElementById('meter-first-loss');
-                if (el) el.textContent = `${meterRes.firstS} · ${qb0s.toFixed(2)}² = ${hVodFirst.toFixed(2)}`;
+                let formulaMeterFirstLossText = `\\sum H_{\\text{вод}} = ${meterRes.firstS} \\cdot ${qb0s.toFixed(2)}^{2} = ${hVodFirst.toFixed(2)} \\text{ м вод. ст.}`;
+                calculate(formulaMeterFirstLossText, 'hiddenFormulaMeterFirstLoss', 'formulaMeterFirstLoss', 'canvasMeterFirstLoss');
 
                 let refinedBlock = document.getElementById('meter-refined-block');
                 if (meterRes.firstD !== meterRes.d) {
                     if (refinedBlock) refinedBlock.style.display = 'block';
                     el = document.getElementById('meter-final-d');
                     if (el) el.textContent = meterRes.d;
-                    el = document.getElementById('meter-final-loss');
-                    if (el) el.textContent = `${meterRes.s} · ${qb0s.toFixed(2)}² = ${hVodFinal.toFixed(2)}`;
+                    let formulaMeterFinalLossText = `\\sum H_{\\text{вод}} = ${meterRes.s} \\cdot ${qb0s.toFixed(2)}^{2} = ${hVodFinal.toFixed(2)} \\text{ м вод. ст.}`;
+                    calculate(formulaMeterFinalLossText, 'hiddenFormulaMeterFinalLoss', 'formulaMeterFinalLoss', 'canvasMeterFinalLoss');
                 } else {
                     if (refinedBlock) refinedBlock.style.display = 'none';
                 }
             }
 
             // Раздел 2.6.3 Требуемый напор и напор насосов
-            if (hGeomInput && hIlInput && hVodFinal !== undefined && hInletLoss !== undefined) {
-                hTr = Number((Number(hGeomInput) + Number(hIlInput) + 20.0 + hVodFinal + 8.0 + hInletLoss).toFixed(2));
-                let el = document.getElementById('htr-calc-text');
-                if (el) {
-                    el.textContent = `${Number(hGeomInput).toFixed(2)} + ${Number(hIlInput).toFixed(2)} + 20.00 + ${hVodFinal.toFixed(2)} + 8.00 + ${hInletLoss.toFixed(2)} = ${hTr.toFixed(2)}`;
-                }
+            if (!Number.isNaN(parseNum(h2Input))) {
+                let h2Val = parseNum(h2Input);
+                sumHIl = Number((5.0 + h2Val).toFixed(2));
+                let el = document.getElementById('h2-loss-text');
+                if (el) el.textContent = h2Val.toFixed(2);
+                el = document.getElementById('sum-hil-text');
+                if (el) el.textContent = sumHIl.toFixed(2);
             }
 
-            if (hTr !== undefined && hGInput !== undefined) {
-                let hNas = Number((hTr - Number(hGInput)).toFixed(2));
-                let el = document.getElementById('hnas-calc-text');
-                if (el) {
-                    el.textContent = `${hTr.toFixed(2)} - ${Number(hGInput).toFixed(2)} = ${hNas.toFixed(2)}`;
-                }
+            if (hGeom !== undefined && sumHIl !== undefined && hVodFinal !== undefined && hInletLoss !== undefined) {
+                hTr = Number((hGeom + sumHIl + 20.0 + hVodFinal + 8.0 + hInletLoss).toFixed(2));
+                let formulaHtrCalcText = `H_{\\text{тр.}} = ${hGeom.toFixed(2)} + ${sumHIl.toFixed(2)} + 20.00 + ${hVodFinal.toFixed(2)} + 8.00 + ${hInletLoss.toFixed(2)} = ${hTr.toFixed(2)} \\text{ м вод. ст.}`;
+                calculate(formulaHtrCalcText, 'hiddenFormulaHtrCalc', 'formulaHtrCalc', 'canvasHtrCalc');
+            }
+
+            if (hTr !== undefined && !Number.isNaN(parseNum(hGInput))) {
+                let hGVal = parseNum(hGInput);
+                let hNas = Number((hTr - hGVal).toFixed(2));
+                let formulaHnasCalcText = `H_{\\text{нас.}} = ${hTr.toFixed(2)} - ${hGVal.toFixed(2)} = ${hNas.toFixed(2)} \\text{ м вод. ст.}`;
+                calculate(formulaHnasCalcText, 'hiddenFormulaHnasCalc', 'formulaHnasCalc', 'canvasHnasCalc');
             }
 
             // Раздел 3.2 Выпуск канализации
-            if (hPrInput) {
-                hVipusk = Number((Number(hPrInput) - 0.3).toFixed(1));
-                let formulaHvipuskCalcText = `H_{\\text{выпуск}} = ${hPrInput} - 0.3 = ${hVipusk} \\text{ [м]}`;
+            if (!Number.isNaN(hPrVal)) {
+                hVipusk = Number((hPrVal - 0.3).toFixed(2));
+                let formulaHvipuskCalcText = `H_{\\text{выпуск}} = ${hPrVal} - 0.3 = ${hVipusk} \\text{ [м]}`;
                 calculate(formulaHvipuskCalcText, 'hiddenFormulaHvipuskCalc', 'formulaHvipuskCalc', 'canvasHvipuskCalc');
             }
 
-            if (zPlInput !== undefined && hVipusk !== undefined) {
-                let zLotok = Number((-Number(zPlInput) - hVipusk).toFixed(1));
-                let formulaZlCalcText = `Z_{\\text{л}} = -${zPlInput} - ${hVipusk} = ${zLotok} \\text{ [м]}`;
+            if (!Number.isNaN(zPlVal) && hVipusk !== undefined) {
+                let zLotok = Number((-zPlVal - hVipusk).toFixed(2));
+                let formulaZlCalcText = `Z_{\\text{л}} = -${zPlVal} - ${hVipusk} = ${zLotok} \\text{ [м]}`;
                 calculate(formulaZlCalcText, 'hiddenFormulaZlCalc', 'formulaZlCalc', 'canvasZlCalc');
 
                 let el = document.getElementById('z-l-final');
@@ -512,23 +574,23 @@ for (let elem = 0; elem < inputs.length; elem++) {
             }
 
             // Раздел 3.3 Вертикальные трубопроводы К1
-            if (riserUInput && riserNInput) {
-                let rU = Number(riserUInput);
-                let rN = Number(riserNInput);
+            let rU = parseNum(riserUInput);
+            let rN = parseNum(riserNInput);
+            if (!Number.isNaN(rU) && !Number.isNaN(rN) && rN > 0) {
                 let rP = Number(((11.6 * rU) / (0.3 * rN * 3600)).toFixed(3));
                 let rNP = Number((rN * rP).toFixed(3));
 
                 let formulaRiserPText = `P^{\\text{tot}} = \\frac{11.6 \\cdot ${rU}}{0.3 \\cdot ${rN} \\cdot 3600} = ${rP}`;
                 calculate(formulaRiserPText, 'hiddenFormulaRiserP', 'formulaRiserP', 'canvasRiserP');
 
-                let el = document.getElementById('riser-np-calc');
-                if (el) el.textContent = `${rN} · ${rP} = ${rNP}`;
+                let formulaRiserNpCalcText = `NP^{\\text{tot}} = ${rN} \\cdot ${rP} = ${rNP}`;
+                calculate(formulaRiserNpCalcText, 'hiddenFormulaRiserNpCalc', 'formulaRiserNpCalc', 'canvasRiserNpCalc');
 
                 let rAlpha = findAlphaByNP(rNP);
                 if (rAlpha !== undefined) {
                     rAlpha = Number(rAlpha.toFixed(3));
-                    el = document.getElementById('riser-alpha');
-                    if (el) el.textContent = rAlpha;
+                    let formulaRiserAlphaText = `\\alpha^{\\text{tot}} = ${rAlpha}`;
+                    calculate(formulaRiserAlphaText, 'hiddenFormulaRiserAlpha', 'formulaRiserAlpha', 'canvasRiserAlpha');
 
                     let rQtot = Number((5 * 0.3 * rAlpha).toFixed(2));
                     let formulaRiserQtotText = `q^{\\text{tot}} = 5 \\cdot 0.3 \\cdot ${rAlpha} = ${rQtot} \\text{ [л/с]}`;
@@ -546,9 +608,9 @@ for (let elem = 0; elem < inputs.length; elem++) {
 // Базовые формулы шаблона
 calculate(`H_{\\text{ввод}} = H_{\\text{пр.}} + 0.3 + \\frac{D}{2}, \\quad \\text{(2.1)}`, 'hiddenFormulaHvvodBase', 'formulaHvvodBase', 'canvasHvvodBase');
 calculate(`Z_{\\text{ось}} = Z_{\\text{пл.}} - H_{\\text{ввод}}, \\quad \\text{(2.2)}`, 'hiddenFormulaZosBase', 'formulaZosBase', 'canvasZosBase');
-calculate(`N_{\\text{кв.жит.}} = K + 1, \\quad \\text{(2.3)}`, 'hiddenFormulaNkvjit', 'formulaNkvjit', 'canvasNkvjit');
-calculate(`U = \\sum (N_{\\text{кв.жит.}} \\cdot n_{\\text{кв.}}) \\cdot n_{\\text{эт.}}, \\quad \\text{(2.4)}`, 'hiddenFormulaUbase', 'formulaUbase', 'canvasUbase');
-calculate(`N = \\sum (n_{\\text{пр.}} \\cdot n_{\\text{кв.}}) \\cdot n_{\\text{эт.}}, \\quad \\text{(2.5)}`, 'hiddenFormulaNbase', 'formulaNbase', 'canvasNbase');
+calculate(`n_{\\text{кв.на эт.}} = \\sum n_{\\text{кв.}}, \\quad \\text{(2.3)}`, 'hiddenFormulaNkvjit', 'formulaNkvjit', 'canvasNkvjit');
+calculate(`U = U_0 \\cdot n_{\\text{кв.на эт.}} \\cdot n_{\\text{секц.}} \\cdot n_{\\text{эт.}}, \\quad \\text{(2.4)}`, 'hiddenFormulaUbase', 'formulaUbase', 'canvasUbase');
+calculate(`N = \\sum (n_{\\text{пр.}} \\cdot n_{\\text{кв.}}) \\cdot n_{\\text{секц.}} \\cdot n_{\\text{эт.}}, \\quad \\text{(2.5)}`, 'hiddenFormulaNbase', 'formulaNbase', 'canvasNbase');
 calculate(`q^{\\text{tot}}_{U,m} = \\frac{q^{\\text{tot}}_{U} \\cdot U}{1000}, \\quad \\text{(2.6)}`, 'hiddenFormulaQutotBase', 'formulaQutotBase', 'canvasQutotBase');
 calculate(`q^{\\text{c}}_{U,m} = \\frac{(q^{\\text{tot}}_{U} - q^{h}_{U}) \\cdot U}{1000}, \\quad \\text{(2.7)}`, 'hiddenFormulaQucBase', 'formulaQucBase', 'canvasQucBase');
 calculate(`q^{\\text{tot}}_{T} = \\frac{q^{\\text{tot}}_{U} \\cdot U}{1000 \\cdot T}, \\quad \\text{(2.8)}`, 'hiddenFormulaQTtotBase', 'formulaQTtotBase', 'canvasQTtotBase');

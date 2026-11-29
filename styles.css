@@ -1,4 +1,10 @@
 /* Панель ввода исходных данных */
+body {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 10px 15px;
+}
+
 label {
     display: block;
     margin-bottom: 8px;
@@ -46,9 +52,21 @@ label {
 
 .input-table-wrap table {
     width: 100%;
+    border-collapse: collapse;
     font-family: Arial, sans-serif;
     font-size: 13px;
     background: #fff;
+}
+
+.input-table-wrap th,
+.input-table-wrap td {
+    border: 1px solid #000;
+    padding: 5px 10px;
+    text-align: center;
+}
+
+.input-table-wrap th {
+    background-color: #f0f0f0;
 }
 
 .input-table-wrap input {
@@ -65,55 +83,66 @@ label {
 }
 
 @media print {
+    label,
     .input-panel {
         display: none;
     }
 }
 
-/* Основной контейнер документа */
-.document-body {
-    max-width: 210mm;
-    margin: 0 auto;
-}
-
-/* Стиль для оглавления */
-.toc-list {
-    margin-bottom: 24px;
-}
-
-.toc-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
+/* Оглавление (таблица без границ для корректной вставки в Word) */
+table.toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    margin-bottom: 18pt;
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
     line-height: 1.5;
     color: black;
 }
 
-.toc-row.toc-level-2 {
-    padding-left: 1.25cm;
+table.toc-table td {
+    border: none;
+    background: transparent;
+    padding: 2pt 0;
+    vertical-align: bottom;
+    font-family: 'Times New Roman', serif;
+    font-size: 14pt;
+    line-height: 1.5;
+    color: black;
 }
 
-.toc-row.toc-level-3 {
-    padding-left: 2.5cm;
+table.toc-table td.toc-title {
+    text-align: left;
+    padding-right: 8pt;
 }
 
-.toc-dots {
-    flex: 1;
-    border-bottom: 1px dotted #000;
-    margin: 0 4px;
+table.toc-table td.toc-title.toc-level-2 {
+    padding-left: 0.8cm;
+}
+
+table.toc-table td.toc-title.toc-level-3 {
+    padding-left: 1.6cm;
+}
+
+table.toc-table td.toc-page {
+    text-align: right;
+    white-space: nowrap;
+    width: 45px;
 }
 
 /* Стиль для всего заголовка главы */
 .chapter-heading {
     text-align: center;
+    text-indent: 0;
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
-    line-height: 107%;
+    font-weight: bold;
+    line-height: 1.5;
     color: black;
-    margin: 20px 0;
+    margin: 0 0 12pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
 }
 
 /* Стиль для якоря (невидимый, но функциональный) */
@@ -127,14 +156,15 @@ label {
 .chapter-number {
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
-    line-height: 107%;
+    line-height: 1.5;
+    color: black;
 }
 
 /* Стиль для названия главы */
 .chapter-title {
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
-    line-height: 107%;
+    line-height: 1.5;
     color: black;
 }
 
@@ -146,15 +176,26 @@ label {
 }
 
 .subchapter-heading-0 {
-    text-align: left;
+    text-align: justify;
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.5;
+    color: black;
     text-indent: 1.25cm;
+    margin: 12pt 0 6pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+.page-break-before {
+    page-break-before: always;
+    break-before: page;
 }
 
 /* Основной контейнер для выравнивания по центру страницы */
 .content-container {
-    max-width: 210mm; /* Ширина как у А4 */
+    max-width: 210mm;
     margin: 0 auto;
     padding: 0 20px;
     text-align: center;
@@ -162,7 +203,7 @@ label {
 
 /* Контейнер для подпунктов с отступом */
 .subchapter-container {
-    margin-left: 40px; /* Отступ для подпунктов */
+    margin-left: 40px;
 }
 
 /* Основной контейнер для выравнивания */
@@ -177,7 +218,7 @@ label {
     line-height: 1.5;
     text-indent: 1.25cm;
     text-align: justify;
-    margin: 0 0 6pt 0;
+    margin: 0;
 }
 
 .mso-normal.no-indent {
@@ -190,6 +231,7 @@ label {
     color: black;
     line-height: 1.5;
     text-align: center;
+    text-indent: 0;
     margin: 6pt 0;
 }
 
@@ -198,10 +240,22 @@ label {
     margin: 0 auto;
 }
 
+.table-caption {
+    font-family: 'Times New Roman', serif;
+    font-size: 14pt;
+    color: black;
+    line-height: 1.5;
+    text-align: center;
+    text-indent: 0;
+    margin: 10pt 0 4pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
 .container {
     display: flex;
-    align-items: center; /* выравнивание по вертикали */
-    gap: 80px; /* расстояние между элементами */
+    align-items: center;
+    gap: 80px;
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
     justify-content: center;
@@ -219,56 +273,52 @@ label {
 }
 
 .table-container {
-    display: flex;
-    justify-content: center;
     width: 100%;
+    margin: 4pt 0 12pt 0;
     text-align: center;
-    margin: 10pt 0;
 }
 
-table {
-    justify-content: center;
+table.doc-table {
+    width: 100%;
     border-collapse: collapse;
-    width: auto;
-    font-family: 'Times New Roman', sans-serif;
+    font-family: 'Times New Roman', serif;
     font-size: 14pt;
+    line-height: 1.15;
+    color: black;
 }
-th, td {
+
+table.doc-table th,
+table.doc-table td {
     border: 1px solid #000;
-    padding: 5px 10px;
+    padding: 4px 4px;
     text-align: center;
+    vertical-align: middle;
+    background: #fff;
 }
-th {
-    background-color: #f0f0f0;
-}
+
 .system-name {
     text-align: left;
 }
+
 .caption {
     font-weight: bold;
     margin-top: 10px;
     text-align: center;
 }
 
-/* Обеспечиваем видимые круглые маркеры */
+/* Маркированные списки */
 ul {
     list-style-type: disc;
-    padding-left: 40px;
-    margin: 10px 0;
+    padding-left: 1.85cm;
+    margin: 0;
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
     color: black;
     line-height: 1.5;
-    text-indent: 1.25cm;
+    text-align: justify;
 }
+
 li {
-    margin-bottom: 8px;
+    margin: 0;
     line-height: 1.5;
-}
-li::before {
-    content: "• ";
-    color: black;
-    font-weight: bold;
-    width: 1em;
-    margin-left: -1em;
 }

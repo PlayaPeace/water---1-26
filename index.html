@@ -13,19 +13,19 @@
 		<label>Диаметр водопровода Д <input type="text" placeholder="300" data-outer-water-d></label>
 		<label>Минимальный свободный напор H<sub>гар</sub> <input type="text" placeholder="10" data-hG-input></label>
         <label>Диаметр канализационного коллектора Д <input type="text" placeholder="400" data-outer-sewer-d></label>
-        <label>Секционность <input type="text" placeholder="двухсекционный" data-building-type></label>
-        <label>Этажность n<sub>эт</sub> <input type="text" placeholder="12" data-num-floors></label>
-		<label>Количество секций в здании <input type="text" placeholder="1" data-num-sections></label>
-		<label>Заселенность чел/кв <input type="text" placeholder="4.95" data-population></label>
+        <label>Секционность (текст, опционально) <input type="text" placeholder="двухсекционный" data-building-type></label>
+        <label>Количество секций в здании n<sub>секц.</sub> <input type="text" placeholder="2" data-num-sections></label>
+        <label>Этажность n<sub>эт.</sub> <input type="text" placeholder="12" data-num-floors></label>
+        <label>Высота этажа h<sub>эт.</sub> <input type="text" placeholder="2.7" data-floor-height></label>
+        <label>Заселенность чел/кв U<sub>0</sub> <input type="text" placeholder="4.95" data-population></label>
         <label>Размеры между крайними осями <input type="text" placeholder="1-18/А-Е (60,770 х 15,670)" data-axes></label>
-        <label>Пол 1 этажа выше планировки земли Z<sub>пл</sub> <input type="text" placeholder="0.5" data-z-pl></label>
-        <label>Высота -1 этажа (подвала) <input type="text" placeholder="2.80" data-basement-height></label>
+        <label>Высота расположения пола 1 этажа выше планировки земли Z<sub>пл</sub> <input type="text" placeholder="0.5" data-z-pl></label>
+        <label>Высота подвала и подполья <input type="text" placeholder="2.80" data-basement-height></label>
         <label>Глубина промерзания грунта H<sub>пр</sub> <input type="text" placeholder="1.4" data-h-pr></label>
         <label>Длина ввода l<sub>ввод</sub> <input type="text" placeholder="32.85" data-l-input></label>
-        <label>Геометрическая высота H<sub>geom</sub> <input type="text" placeholder="41.00" data-h-geom-input></label>
-        <label>Сумма потерь ∑H<sub>il</sub> <input type="text" placeholder="13.30" data-hIl-input></label>
-        <label>Потребителей на стояке К1 U<sub>ст</sub> <input type="text" placeholder="48" data-riser-u></label>
-        <label>Приборов на стояке К1 N<sub>ст</sub> <input type="text" placeholder="48" data-riser-n></label>
+        <label>Потери напора в трубопроводах H<sub>2</sub> (из Приложения А) <input type="text" placeholder="8.30" data-h2-input></label>
+        <label>Количество потребителей на расчетном стояке канализации К1 (п. 3.3) U<sub>ст</sub> <input type="text" placeholder="48" data-riser-u></label>
+        <label>Количество приборов на расчетном стояке канализации К1 (п. 3.3) N<sub>ст</sub> <input type="text" placeholder="48" data-riser-n></label>
 
 <div class="input-panel">
 
@@ -34,69 +34,74 @@
             <thead>
                 <tr>
                     <th>Тип квартиры</th>
-                    <th>Количество квартир на этаже, n<sub>кв.</sub></th>
-                    <th>Количество жилых комнат, K</th>
+                    <th>Количество квартир на этаже (в секции), n<sub>кв.</sub></th>
                     <th>Количество приборов в квартире, n<sub>пр.</sub></th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
+                    <td>1-к</td>
+                    <td><input type="text" placeholder="0" data-apt-1k></td>
+                    <td><input type="text" placeholder="0" data-dev-1k></td>
+                </tr>
+                <tr>
                     <td>2-к</td>
-                    <td><input type="text" placeholder="4" data-apt-2k></td>
-                    <td><input type="text" placeholder="2" data-k-2k></td>
-                    <td><input type="text" placeholder="3" data-dev-2k></td>
+                    <td><input type="text" placeholder="2" data-apt-2k></td>
+                    <td><input type="text" placeholder="4" data-dev-2k></td>
                 </tr>
                 <tr>
                     <td>3-к</td>
-                    <td><input type="text" placeholder="4" data-apt-3k></td>
-                    <td><input type="text" placeholder="3" data-k-3k></td>
-                    <td><input type="text" placeholder="3" data-dev-3k></td>
+                    <td><input type="text" placeholder="3" data-apt-3k></td>
+                    <td><input type="text" placeholder="4" data-dev-3k></td>
+                </tr>
+                <tr>
+                    <td>4-к</td>
+                    <td><input type="text" placeholder="0" data-apt-4k></td>
+                    <td><input type="text" placeholder="0" data-dev-4k></td>
                 </tr>
             </tbody>
         </table>
     </div>
 </div>
 
-<div class="document-body">
-
-    <h1 class="chapter-heading">
+    <h1 class="chapter-heading" style="text-align: center;">
         <span class="chapter-title">ОГЛАВЛЕНИЕ</span>
     </h1>
 
-    <div class="toc-list">
-        <div class="toc-row"><span>Введение</span><span class="toc-dots"></span><span>5</span></div>
-        <div class="toc-row"><span>Основная часть</span><span class="toc-dots"></span><span>6</span></div>
-        <div class="toc-row toc-level-2"><span>1. Сведения о существующих и проектируемых источниках водоснабжения в пределах границ земельного участка, предназначенного для размещения объекта капитального строительства и краткое описание объекта строительства; сведения о существующих и проектируемых системах канализации, водоотведения и станциях очистки сточных вод</span><span class="toc-dots"></span><span>6</span></div>
-        <div class="toc-row toc-level-2"><span>2. Описание и характеристики системы водоснабжения и ее основных параметров</span><span class="toc-dots"></span><span>7</span></div>
-        <div class="toc-row toc-level-3"><span>2.1. Устройство внутриквартальной водопроводной сети</span><span class="toc-dots"></span><span>7</span></div>
-        <div class="toc-row toc-level-3"><span>2.2. Устройство ввода</span><span class="toc-dots"></span><span>8</span></div>
-        <div class="toc-row toc-level-3"><span>2.3. Устройство внутренней водопроводной сети</span><span class="toc-dots"></span><span>9</span></div>
-        <div class="toc-row toc-level-3"><span>2.4. Определение расчетных расходов</span><span class="toc-dots"></span><span>11</span></div>
-        <div class="toc-row toc-level-3"><span>2.4.1. Расчет числа водопотребителей</span><span class="toc-dots"></span><span>11</span></div>
-        <div class="toc-row toc-level-3"><span>2.4.2. Расчет числа санитарно-технических приборов</span><span class="toc-dots"></span><span>11</span></div>
-        <div class="toc-row toc-level-3"><span>2.4.3. Расчет суточного расхода воды</span><span class="toc-dots"></span><span>12</span></div>
-        <div class="toc-row toc-level-3"><span>2.4.4. Расчет среднечасового расхода холодной воды</span><span class="toc-dots"></span><span>13</span></div>
-        <div class="toc-row toc-level-3"><span>2.4.5. Расчет секундного расхода холодной воды</span><span class="toc-dots"></span><span>13</span></div>
-        <div class="toc-row toc-level-3"><span>2.4.6. Расчет максимального часового расхода холодной воды</span><span class="toc-dots"></span><span>15</span></div>
-        <div class="toc-row toc-level-3"><span>2.5. Гидравлический расчет трубопроводов холодной воды в режиме водоразбора</span><span class="toc-dots"></span><span>16</span></div>
-        <div class="toc-row toc-level-3"><span>2.6. Определение требуемого напора для подбора насосных агрегатов</span><span class="toc-dots"></span><span>18</span></div>
-        <div class="toc-row toc-level-3"><span>2.6.1. Расчет потерь напора на вводе</span><span class="toc-dots"></span><span>18</span></div>
-        <div class="toc-row toc-level-3"><span>2.6.2. Расчет потерь напора на общедомовом счетчике</span><span class="toc-dots"></span><span>19</span></div>
-        <div class="toc-row toc-level-3"><span>2.6.3. Расчет требуемого напора</span><span class="toc-dots"></span><span>20</span></div>
-        <div class="toc-row toc-level-3"><span>2.7. Подбор повысительной насосной установки</span><span class="toc-dots"></span><span>20</span></div>
-        <div class="toc-row toc-level-2"><span>3. Описание и характеристика системы водоотведения и ее основных параметров</span><span class="toc-dots"></span><span>22</span></div>
-        <div class="toc-row toc-level-3"><span>3.1. Устройство внутренней канализационной сети</span><span class="toc-dots"></span><span>22</span></div>
-        <div class="toc-row toc-level-3"><span>3.2. Определение глубины заложения и отметки выпуска хозяйственно-бытовой канализации</span><span class="toc-dots"></span><span>24</span></div>
-        <div class="toc-row toc-level-3"><span>3.3. Расчет вертикальных трубопроводов системы хозяйственно-бытовой канализации</span><span class="toc-dots"></span><span>26</span></div>
-        <div class="toc-row toc-level-3"><span>3.4. Гидравлический расчёт внутриквартальной канализационной сети</span><span class="toc-dots"></span><span>27</span></div>
-        <div class="toc-row"><span>Заключение</span><span class="toc-dots"></span><span>32</span></div>
-        <div class="toc-row"><span>Библиографический список</span><span class="toc-dots"></span><span>33</span></div>
-        <div class="toc-row"><span>Приложение А</span><span class="toc-dots"></span><span>35</span></div>
-        <div class="toc-row"><span>Приложение Б</span><span class="toc-dots"></span><span>37</span></div>
-        <div class="toc-row"><span>Приложение В</span><span class="toc-dots"></span><span>38</span></div>
-    </div>
+    <table class="toc-table" style="width: 100%; border-collapse: collapse; border: none; font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.5;">
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Введение</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">5</td></tr>
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Основная часть</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">6</td></tr>
+        <tr><td class="toc-title toc-level-2" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0.8cm;">1. Сведения о существующих и проектируемых источниках водоснабжения в пределах границ земельного участка, предназначенного для размещения объекта капитального строительства и краткое описание объекта строительства; сведения о существующих и проектируемых системах канализации, водоотведения и станциях очистки сточных вод</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">6</td></tr>
+        <tr><td class="toc-title toc-level-2" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0.8cm;">2. Описание и характеристики системы водоснабжения и ее основных параметров</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">7</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.1. Устройство внутриквартальной водопроводной сети</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">7</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.2. Устройство ввода</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">8</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.3. Устройство внутренней водопроводной сети</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">9</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4. Определение расчетных расходов</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">11</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4.1. Расчет числа водопотребителей</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">11</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4.2. Расчет числа санитарно-технических приборов</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">11</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4.3. Расчет суточного расхода воды</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">12</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4.4. Расчет среднечасового расхода холодной воды</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">13</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4.5. Расчет секундного расхода холодной воды</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">13</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.4.6. Расчет максимального часового расхода холодной воды</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">15</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.5. Гидравлический расчет трубопроводов холодной воды в режиме водоразбора</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">16</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.6. Определение требуемого напора для подбора насосных агрегатов</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">18</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.6.1. Расчет потерь напора на вводе</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">18</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.6.2. Расчет потерь напора на общедомовом счетчике</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">19</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.6.3. Расчет требуемого напора</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">20</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">2.7. Подбор повысительной насосной установки</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">20</td></tr>
+        <tr><td class="toc-title toc-level-2" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0.8cm;">3. Описание и характеристика системы водоотведения и ее основных параметров</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">22</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">3.1. Устройство внутренней канализационной сети</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">22</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">3.2. Определение глубины заложения и отметки выпуска хозяйственно-бытовой канализации</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">24</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">3.3. Расчет вертикальных трубопроводов системы хозяйственно-бытовой канализации</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">26</td></tr>
+        <tr><td class="toc-title toc-level-3" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 1.6cm;">3.4. Гидравлический расчёт внутриквартальной канализационной сети</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">27</td></tr>
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Заключение</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">32</td></tr>
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Библиографический список</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">33</td></tr>
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Приложение А</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">35</td></tr>
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Приложение Б</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">37</td></tr>
+        <tr><td class="toc-title" style="border: none; background: transparent; text-align: left; padding: 2pt 8pt 2pt 0;">Приложение В</td><td class="toc-page" style="border: none; background: transparent; text-align: right; white-space: nowrap; width: 45px; padding: 2pt 0;">38</td></tr>
+    </table>
 
-    <h1 class="chapter-heading">
+    <h1 class="chapter-heading page-break-before" style="page-break-before: always; text-align: center;">
         <span class="chapter-title">ВВЕДЕНИЕ</span>
     </h1>
 
@@ -121,9 +126,7 @@
         </span>
     </p>
 
-    <br clear="all" style="page-break-before: always;">
-
-    <h1 class="chapter-heading">
+    <h1 class="chapter-heading page-break-before" style="page-break-before: always; text-align: center;">
         <span class="chapter-title">ОСНОВНАЯ ЧАСТЬ</span>
     </h1>
 
@@ -148,7 +151,7 @@
         </span>
     </p>
 
-    <p class="mso-heading">
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">
         <strong>Краткая характеристика Объекта</strong>
     </p>
 
@@ -383,7 +386,7 @@
 
     <p class="mso-normal">
         <span class="text-content">
-            Согласно таблице А.2 [1] расчет количества потребителей производится по формуле:
+            Общее количество квартир на этаже в одной секции определяется по формуле:
         </span>
     </p>
 
@@ -395,7 +398,7 @@
 
     <p class="mso-normal">
         <span class="text-content">
-            где N<sub>кв.жит.</sub> – расчетное количество жителей в квартире; К – количество жилых комнат в квартире.
+            где n<sub>кв.на эт.</sub> – общее количество квартир на этаже в одной секции; n<sub>кв.</sub> – количество квартир определенного типа на этаже в секции.
         </span>
     </p>
     <p class="mso-normal">
@@ -412,44 +415,43 @@
 
     <p class="mso-normal">
         <span class="text-content">
-            где U – количество водопотребителей;<br>
-            n<sub>кв.</sub> – количество квартир определенного типа;<br>
+            где U – количество водопотребителей, чел.;<br>
+            U<sub>0</sub> – заселенность, чел/кв.;<br>
+            n<sub>секц.</sub> – количество секций в здании;<br>
             n<sub>эт.</sub> – количество этажей.
         </span>
     </p>
-    <p class="mso-heading">
+    <p class="mso-normal">
         <span class="text-content">
             Результаты расчета приведены в таблице 2.1.
         </span>
     </p>
 
-    <p class="mso-heading">Таблица 2.1. Расчет количества водопотребителей</p>
+    <p class="table-caption" style="text-align: center; text-indent: 0; page-break-after: avoid;">Таблица 2.1. Расчет количества водопотребителей</p>
     <div class="table-container">
-        <table>
+        <table class="doc-table" style="width: 100%; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.15;">
             <tr>
-                <td rowspan="2">n<sub>эт.</sub></td>
-                <td colspan="2">n<sub>кв.</sub></td>
-                <td colspan="2">K</td>
-                <td colspan="2">N<sub>кв.жит.</sub></td>
-                <td rowspan="2">U</td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">n<sub>эт.</sub></td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">n<sub>секц.</sub></td>
+                <td colspan="4" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">n<sub>кв.</sub></td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">U<sub>0</sub></td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">U</td>
             </tr>
             <tr>
-                <td>2-к</td>
-                <td>3-к</td>
-                <td>2-к</td>
-                <td>3-к</td>
-                <td>2-к</td>
-                <td>3-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">1-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">2-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">3-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">4-к</td>
             </tr>
             <tr>
-                <td><span id="t21-floors"></span></td>
-                <td><span id="t21-apt-2k"></span></td>
-                <td><span id="t21-apt-3k"></span></td>
-                <td><span id="t21-k-2k"></span></td>
-                <td><span id="t21-k-3k"></span></td>
-                <td><span id="t21-njit-2k"></span></td>
-                <td><span id="t21-njit-3k"></span></td>
-                <td><span id="t21-u"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-floors"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-sections"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-apt-1k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-apt-2k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-apt-3k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-apt-4k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-u0"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t21-u"></span></td>
             </tr>
         </table>
     </div>
@@ -483,28 +485,38 @@
         </span>
     </p>
 
-    <p class="mso-heading">Таблица 2.2. Расчет количества санитарно-технических приборов</p>
+    <p class="table-caption" style="text-align: center; text-indent: 0; page-break-after: avoid;">Таблица 2.2. Расчет количества санитарно-технических приборов</p>
     <div class="table-container">
-        <table>
+        <table class="doc-table" style="width: 100%; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.15;">
             <tr>
-                <td rowspan="2">n<sub>эт.</sub></td>
-                <td colspan="2">n<sub>кв.</sub></td>
-                <td colspan="2">n<sub>пр.</sub></td>
-                <td rowspan="2">N</td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">n<sub>эт.</sub></td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">n<sub>секц.</sub></td>
+                <td colspan="4" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">n<sub>кв.</sub></td>
+                <td colspan="4" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">n<sub>пр.</sub></td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">N</td>
             </tr>
             <tr>
-                <td>2-к</td>
-                <td>3-к</td>
-                <td>2-к</td>
-                <td>3-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">1-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">2-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">3-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">4-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">1-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">2-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">3-к</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle; white-space: nowrap;">4-к</td>
             </tr>
             <tr>
-                <td><span id="t22-floors"></span></td>
-                <td><span id="t22-apt-2k"></span></td>
-                <td><span id="t22-apt-3k"></span></td>
-                <td><span id="t22-dev-2k"></span></td>
-                <td><span id="t22-dev-3k"></span></td>
-                <td><span id="t22-n"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-floors"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-sections"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-apt-1k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-apt-2k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-apt-3k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-apt-4k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-dev-1k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-dev-2k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-dev-3k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-dev-4k">0</span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t22-n"></span></td>
             </tr>
         </table>
     </div>
@@ -673,8 +685,16 @@
         <canvas id="canvasPcCalc" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-heading">NP<sup>tot</sup> = <span id="np-tot-calc"></span></p>
-    <p class="mso-heading">NP<sup>c</sup> = <span id="np-c-calc"></span></p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaNpTotCalc"></div>
+        <div id="formulaNpTotCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasNpTotCalc" style="display: none;"></canvas>
+    </div>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaNpCCalc"></div>
+        <div id="formulaNpCCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasNpCCalc" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -682,8 +702,16 @@
         </span>
     </p>
 
-    <p class="mso-heading">α<sup>tot</sup> = <span id="alpha-tot-val"></span></p>
-    <p class="mso-heading">α<sup>c</sup> = <span id="alpha-c-val"></span></p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaAlphaTot"></div>
+        <div id="formulaAlphaTot" style="text-align: center;">*формула*</div>
+        <canvas id="canvasAlphaTot" style="display: none;"></canvas>
+    </div>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaAlphaC"></div>
+        <div id="formulaAlphaC" style="text-align: center;">*формула*</div>
+        <canvas id="canvasAlphaC" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -788,8 +816,16 @@
         <canvas id="canvasPhrcCalc" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-heading">NP<sup>tot</sup><sub>hr</sub> = <span id="nphr-tot-calc"></span></p>
-    <p class="mso-heading">NP<sup>c</sup><sub>hr</sub> = <span id="nphr-c-calc"></span></p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaNphrTotCalc"></div>
+        <div id="formulaNphrTotCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasNphrTotCalc" style="display: none;"></canvas>
+    </div>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaNphrCCalc"></div>
+        <div id="formulaNphrCCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasNphrCCalc" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -797,8 +833,16 @@
         </span>
     </p>
 
-    <p class="mso-heading">α<sup>tot</sup><sub>hr</sub> = <span id="alphahr-tot-val"></span></p>
-    <p class="mso-heading">α<sup>c</sup><sub>hr</sub> = <span id="alphahr-c-val"></span></p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaAlphahrTot"></div>
+        <div id="formulaAlphahrTot" style="text-align: center;">*формула*</div>
+        <canvas id="canvasAlphahrTot" style="display: none;"></canvas>
+    </div>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaAlphahrC"></div>
+        <div id="formulaAlphahrC" style="text-align: center;">*формула*</div>
+        <canvas id="canvasAlphahrC" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -854,35 +898,35 @@
         </span>
     </p>
 
-    <p class="mso-heading">Таблица 3 – Расчетные расходы воды</p>
+    <p class="table-caption" style="text-align: center; text-indent: 0; page-break-after: avoid;">Таблица 3 – Расчетные расходы воды</p>
     <div class="table-container">
-        <table>
+        <table class="doc-table" style="width: 100%; border-collapse: collapse; font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.15;">
             <tr>
-                <td rowspan="2">Наименование системы</td>
-                <td colspan="4">Расчетный расход</td>
-                <td rowspan="2">Примечание</td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">Наименование системы</td>
+                <td colspan="4" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">Расчетный расход</td>
+                <td rowspan="2" style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">Примечание</td>
             </tr>
             <tr>
-                <td>q</td>
-                <td>q<sub>hr</sub></td>
-                <td>q<sub>U,m</sub></td>
-                <td>q<sub>T</sub></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">q</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">q<sub>hr</sub></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">q<sub>U,m</sub></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;">q<sub>T</sub></td>
             </tr>
             <tr>
-                <td>Общее водоснабжение (В0)</td>
-                <td><span id="t3-b0-q"></span></td>
-                <td><span id="t3-b0-qhr"></span></td>
-                <td><span id="t3-b0-qum"></span></td>
-                <td><span id="t3-b0-qt"></span></td>
-                <td></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: left; vertical-align: middle;">Общее водоснабжение (В0)</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b0-q"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b0-qhr"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b0-qum"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b0-qt"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"></td>
             </tr>
             <tr>
-                <td>Холодное водоснабжение (В1)</td>
-                <td><span id="t3-b1-q"></span></td>
-                <td><span id="t3-b1-qhr"></span></td>
-                <td><span id="t3-b1-qum"></span></td>
-                <td><span id="t3-b1-qt"></span></td>
-                <td></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: left; vertical-align: middle;">Холодное водоснабжение (В1)</td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b1-q"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b1-qhr"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b1-qum"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"><span id="t3-b1-qt"></span></td>
+                <td style="border: 1px solid #000; padding: 4px 4px; text-align: center; vertical-align: middle;"></td>
             </tr>
         </table>
     </div>
@@ -1048,11 +1092,11 @@
         </span>
     </p>
 
-    <p class="mso-heading">q<sup>tot</sup> = <span id="inlet-q-tot"></span> л/с</p>
-    <p class="mso-heading">Д<sub>у</sub> = <span id="inlet-d-u"></span> мм</p>
-    <p class="mso-heading">υ = <span id="inlet-v"></span> м/с</p>
-    <p class="mso-heading">i<sub>ввод</sub> = <span id="inlet-i"></span></p>
-    <p class="mso-heading">l<sub>ввод</sub> = <span id="inlet-l"></span> м</p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">q<sup>tot</sup> = <span id="inlet-q-tot"></span> л/с</p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">Д<sub>у</sub> = <span id="inlet-d-u"></span> мм</p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">υ = <span id="inlet-v"></span> м/с</p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">i<sub>ввод</sub> = <span id="inlet-i"></span></p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">l<sub>ввод</sub> = <span id="inlet-l"></span> м</p>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -1060,7 +1104,11 @@
         </span>
     </p>
 
-    <p class="mso-heading">H<sub>l</sub><sup>ввод</sup> = <span id="inlet-loss-calc"></span> м вод. ст.</p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaInletLossCalc"></div>
+        <div id="formulaInletLossCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasInletLossCalc" style="display: none;"></canvas>
+    </div>
 
     <h3 class="subchapter-heading-0">
         <span class="chapter-number">2.6.2</span>
@@ -1073,7 +1121,11 @@
         </span>
     </p>
 
-    <p class="mso-heading">q<sup>tot</sup><sub>T</sub> = <span id="meter-qt-tot"></span> м³/ч</p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaMeterQtTot"></div>
+        <div id="formulaMeterQtTot" style="text-align: center;">*формула*</div>
+        <canvas id="canvasMeterQtTot" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -1103,7 +1155,11 @@
         </span>
     </p>
 
-    <p class="mso-heading">∑H<sub>вод</sub> = <span id="meter-first-loss"></span> м вод. ст.</p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaMeterFirstLoss"></div>
+        <div id="formulaMeterFirstLoss" style="text-align: center;">*формула*</div>
+        <canvas id="canvasMeterFirstLoss" style="display: none;"></canvas>
+    </div>
 
     <div id="meter-refined-block">
         <p class="mso-normal">
@@ -1116,7 +1172,11 @@
                 Уточненный диаметр условного прохода турбинного водосчетчика принимаем равным <span id="meter-final-d"></span> мм.
             </span>
         </p>
-        <p class="mso-heading">∑H<sub>вод</sub> = <span id="meter-final-loss"></span> м вод. ст.</p>
+        <div class="mso-heading" style="text-align: center;">
+            <div id="hiddenFormulaMeterFinalLoss"></div>
+            <div id="formulaMeterFinalLoss" style="text-align: center;">*формула*</div>
+            <canvas id="canvasMeterFinalLoss" style="display: none;"></canvas>
+        </div>
     </div>
 
     <p class="mso-normal">
@@ -1144,16 +1204,20 @@
 
     <p class="mso-normal">
         <span class="text-content">
-            где Н<sub>geom</sub> – геометрическая высота расположения диктующего санитарного-технического прибора над точкой подключения, м вод. ст.;<br>
-            ∑Н<sub>il</sub> = Н<sub>1</sub> + Н<sub>2</sub> – сумма потерь напора на всех участках трубопровода диктующего направления, м вод. ст.:<br>
+            где Н<sub>geom</sub> = <span id="hgeom-text"></span> м вод. ст. – геометрическая высота расположения диктующего санитарно-технического прибора над точкой подключения;<br>
+            ∑Н<sub>il</sub> = Н<sub>1</sub> + Н<sub>2</sub> = <span id="sum-hil-text"></span> м вод. ст. – сумма потерь напора на всех участках трубопровода диктующего направления:<br>
             Н<sub>1</sub> = 5,00 м вод. ст. – потери напора в насосной установке;<br>
-            Н<sub>2</sub> – потери напора на трение в трубопроводах и на местные сопротивления (30%), м вод. ст.;<br>
-            Н<sub>пр</sub> = 20,00 м вод. ст. – напор (давление) перед диктующим прибором согласно п. 8.21 [1], м вод. ст.;<br>
+            Н<sub>2</sub> = <span id="h2-loss-text"></span> м вод. ст. – потери напора на трение в трубопроводах и на местные сопротивления (30%);<br>
+            Н<sub>пр</sub> = 20,00 м вод. ст. – напор (давление) перед диктующим прибором согласно п. 8.21 [1];<br>
             H<sub>тепл.</sub> = 8,00 м вод. ст. – потери напора в теплообменнике.
         </span>
     </p>
 
-    <p class="mso-heading">Н<sub>тр.</sub> = <span id="htr-calc-text"></span> м вод. ст.</p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaHtrCalc"></div>
+        <div id="formulaHtrCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasHtrCalc" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -1173,7 +1237,11 @@
         </span>
     </p>
 
-    <p class="mso-heading">Н<sub>нас.</sub> = <span id="hnas-calc-text"></span> м вод. ст.</p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaHnasCalc"></div>
+        <div id="formulaHnasCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasHnasCalc" style="display: none;"></canvas>
+    </div>
 
     <h2 class="subchapter-heading-0">
         <span class="chapter-number">2.7</span>
@@ -1231,7 +1299,7 @@
         </span>
     </p>
 
-    <h1 class="subchapter-heading-0">
+    <h1 class="subchapter-heading-0 page-break-before" style="page-break-before: always;">
         <span class="chapter-number">3.</span>
         <span class="chapter-title">Описание и характеристика системы водоотведения и ее основных параметров</span>
     </h1>
@@ -1460,8 +1528,8 @@
         </span>
     </p>
 
-    <p class="mso-heading">U = <span id="riser-u-out"></span></p>
-    <p class="mso-heading">N = <span id="riser-n-out"></span></p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">U = <span id="riser-u-out"></span></p>
+    <p class="mso-heading" style="text-align: center; text-indent: 0;">N = <span id="riser-n-out"></span></p>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -1475,7 +1543,11 @@
         <canvas id="canvasRiserP" style="display: none;"></canvas>
     </div>
 
-    <p class="mso-heading">NP<sup>tot</sup> = <span id="riser-np-calc"></span></p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaRiserNpCalc"></div>
+        <div id="formulaRiserNpCalc" style="text-align: center;">*формула*</div>
+        <canvas id="canvasRiserNpCalc" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -1483,7 +1555,11 @@
         </span>
     </p>
 
-    <p class="mso-heading">α<sup>tot</sup> = <span id="riser-alpha"></span></p>
+    <div class="mso-heading" style="text-align: center;">
+        <div id="hiddenFormulaRiserAlpha"></div>
+        <div id="formulaRiserAlpha" style="text-align: center;">*формула*</div>
+        <canvas id="canvasRiserAlpha" style="display: none;"></canvas>
+    </div>
 
     <p class="mso-normal">
         <span class="text-content">
@@ -1765,9 +1841,7 @@
         </span>
     </p>
 
-    <br clear="all" style="page-break-before: always;">
-
-    <h1 class="chapter-heading">
+    <h1 class="chapter-heading page-break-before" style="page-break-before: always; text-align: center;">
         <span class="chapter-title">ЗАКЛЮЧЕНИЕ</span>
     </h1>
 
@@ -1797,9 +1871,7 @@
         </span>
     </p>
 
-    <br clear="all" style="page-break-before: always;">
-
-    <h1 class="chapter-heading">
+    <h1 class="chapter-heading page-break-before" style="page-break-before: always; text-align: center;">
         <span class="chapter-title">БИБЛИОГРАФИЧЕСКИЙ СПИСОК</span>
     </h1>
 
@@ -1838,8 +1910,6 @@
             7. Проектирование систем внутреннего водоснабжения и водоотведения жилого здания : методические указания к выполнению курсовой работы/проекта / сост.: И. А. Гульшин, Р. В. Ефремов, Р. Е. Хургин ; Национальный исследовательский Московский государственный строительный университет. — Москва: Издательство МИСИ – МГСУ, 2024. — URL: http://lib.mgsu.ru. — Текст: электронный.
         </span>
     </p>
-
-</div>
 
 <script src="script.js"></script>
 </body>
