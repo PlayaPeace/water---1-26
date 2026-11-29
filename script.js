@@ -5,6 +5,7 @@ let hGInput; //Минимальный свободный напор H
 let outerSewerD;//Диаметр канализационного коллектора Д
 let buildingType;
 let numFloors;
+let numSections;
 let axesText;
 let zPlInput;
 let basementHeightInput;
@@ -107,6 +108,15 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
                 element = document.getElementById('t22-floors');
                 if (element) element.textContent = numFloors;
+            }
+			
+			if (this.hasAttribute('data-num-sections')) {
+                numSections = this.value;
+                allValue('[data-num-sections]', numSections);
+
+                //30.11 add
+                let element = document.getElementById('data-num-sections');
+                if (element) element.textContent = numSections;
             }
 
             if (this.hasAttribute('data-axes')) {
@@ -252,16 +262,16 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
             // Расчет U (Таблица 2.1)
             if (numFloors && apt2k && apt3k && k2k && k3k) {
-                let nJit2k = Number(k2k) + 1;
-                let nJit3k = Number(k3k) + 1;
-                U = Math.ceil((nJit2k * Number(apt2k) + nJit3k * Number(apt3k)) * Number(numFloors));
+                //let nJit2k = Number(k2k) + 1;
+                //let nJit3k = Number(k3k) + 1;
+                U = Math.ceil(Number(apt2k) + Number(apt3k)) * Number(numFloors) * Number(numSections);
                 let element = document.getElementById('t21-u');
                 if (element) element.textContent = U;
             }
 
             // Расчет N (Таблица 2.2)
             if (numFloors && apt2k && apt3k && dev2k && dev3k) {
-                N = Math.ceil((Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k)) * Number(numFloors));
+                N = Math.ceil((Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k)) * Number(numFloors) * Number(numSections));
                 let element = document.getElementById('t22-n');
                 if (element) element.textContent = N;
             }
