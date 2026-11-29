@@ -17,12 +17,18 @@ let hIlInput;
 let riserUInput;
 let riserNInput;
 
+let apt1k;
 let apt2k;
 let apt3k;
+let apt4k;
+let k1k;
 let k2k;
 let k3k;
+let k4k;
+let dev1k;
 let dev2k;
 let dev3k;
+let dev4k;
 
 let U;
 let N;
@@ -200,6 +206,17 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 let element = document.getElementById('riser-n-out');
                 if (element) element.textContent = riserNInput;
             }
+			
+			if (this.hasAttribute('data-apt-1k')) {
+                apt1k = this.value;
+                allValue('[data-apt-1k]', apt1k);
+
+                let element = document.getElementById('t21-apt-1k');
+                if (element) element.textContent = apt1k;
+
+                element = document.getElementById('t22-apt-1k');
+                if (element) element.textContent = apt1k;
+            }
 
             if (this.hasAttribute('data-apt-2k')) {
                 apt2k = this.value;
@@ -221,6 +238,29 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
                 element = document.getElementById('t22-apt-3k');
                 if (element) element.textContent = apt3k;
+            }
+			
+			if (this.hasAttribute('data-apt-4k')) {
+                apt4k = this.value;
+                allValue('[data-apt-4k]', apt4k);
+
+                let element = document.getElementById('t21-apt-4k');
+                if (element) element.textContent = apt4k;
+
+                element = document.getElementById('t22-apt-4k');
+                if (element) element.textContent = apt4k;
+            }
+			
+			if (this.hasAttribute('data-k-1k')) {
+                k1k = this.value;
+                allValue('[data-k-1k]', k1k);
+
+                let element = document.getElementById('t21-k-1k');
+                if (element) element.textContent = k1k;
+
+                let nJit1k = Number(k1k) + 1;
+                element = document.getElementById('t21-njit-1k');
+                if (element) element.textContent = nJit1k;
             }
 
             if (this.hasAttribute('data-k-2k')) {
@@ -246,6 +286,26 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 element = document.getElementById('t21-njit-3k');
                 if (element) element.textContent = nJit3k;
             }
+			
+			if (this.hasAttribute('data-k-4k')) {
+                k4k = this.value;
+                allValue('[data-k-4k]', k4k);
+
+                let element = document.getElementById('t21-k-4k');
+                if (element) element.textContent = k4k;
+
+                let nJit4k = Number(k4k) + 1;
+                element = document.getElementById('t21-njit-4k');
+                if (element) element.textContent = nJit4k;
+            }
+			
+			if (this.hasAttribute('data-dev-1k')) {
+                dev1k = this.value;
+                allValue('[data-dev-1k]', dev1k);
+
+                let element = document.getElementById('t22-dev-1k');
+                if (element) element.textContent = dev1k;
+            }
 
             if (this.hasAttribute('data-dev-2k')) {
                 dev2k = this.value;
@@ -261,6 +321,14 @@ for (let elem = 0; elem < inputs.length; elem++) {
 
                 let element = document.getElementById('t22-dev-3k');
                 if (element) element.textContent = dev3k;
+            }
+			
+			if (this.hasAttribute('data-dev-4k')) {
+                dev4k = this.value;
+                allValue('[data-dev-4k]', dev4k);
+
+                let element = document.getElementById('t22-dev-4k');
+                if (element) element.textContent = dev4k;
             }
 
             // Отметка подвала (-1 этажа)
