@@ -120,19 +120,11 @@ for (let elem = 0; elem < inputs.length; elem++) {
 			if (this.hasAttribute('data-num-sections')) {
                 numSections = this.value;
                 allValue('[data-num-sections]', numSections);
-
-                //30.11 add
-                let element = document.getElementById('data-num-sections');
-                if (element) element.textContent = numSections;
             }
 			
 			if (this.hasAttribute('data-population')) {
                 population = this.value;
                 allValue('[data-population]', population);
-
-                //30.11 add
-                let element = document.getElementById('data-population');
-                if (element) element.textContent = population;
             }
 
             if (this.hasAttribute('data-axes')) {
@@ -339,15 +331,15 @@ for (let elem = 0; elem < inputs.length; elem++) {
             }
 
             // Расчет U (Таблица 2.1)
-            if (numFloors && apt2k && apt3k && population) {
-                U = Math.ceil(Number(apt2k) + Number(apt3k)) * Number(numFloors) * Number(numSections) * Number(population);
+            if (numFloors && apt1k && apt2k && apt3k && apt4k && population && numSections) {
+                U = Math.ceil((Number(apt1k) + Number(apt2k) + Number(apt3k) Number(apt4k)) * Number(numFloors) * Number(numSections) * Number(population));
                 let element = document.getElementById('t21-u');
                 if (element) element.textContent = U;
             }
 
             // Расчет N (Таблица 2.2)
-            if (numFloors && apt2k && apt3k && dev2k && dev3k) {
-                N = Math.ceil((Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k)) * Number(numFloors) * Number(numSections));
+            if (numFloors && apt1k && apt2k && apt3k && apt4k && dev2k && dev3k && numSections) {
+                N = Math.ceil((Number(dev1k) * Number(apt1k) + Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k) + Number(dev4k) * Number(apt4k)) * Number(numFloors) * Number(numSections));
                 let element = document.getElementById('t22-n');
                 if (element) element.textContent = N;
             }
