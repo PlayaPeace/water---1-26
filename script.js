@@ -17,6 +17,8 @@ let lInput;
 let hIlInput;
 let riserUInput;
 let riserNInput;
+let aptsPerFloor;
+let devsPerFloor;
 
 let apt1k = 0;
 let apt2k;
@@ -69,6 +71,16 @@ let inputs = document.querySelectorAll('input');
 for (let elem = 0; elem < inputs.length; elem++) {
     inputs[elem].addEventListener('keydown', function (event) {
         if (event.key === 'Enter') {
+			
+			if (this.hasAttribute('data-apts-per-floor')) {
+				aptsPerFloor = this.value;
+				allValue('[data-apts-per-floor]', aptsPerFloor);
+			}
+
+			if (this.hasAttribute('data-devs-per-floor')) {
+				devsPerFloor = this.value;
+				allValue('[data-devs-per-floor]', devsPerFloor);
+			}
 
             if (this.hasAttribute('data-outer-water-d')) {
                 outerWaterD = this.value;
@@ -348,20 +360,34 @@ for (let elem = 0; elem < inputs.length; elem++) {
                 let element = document.getElementById('basement-elev');
                 if (element) element.textContent = basementElev.toFixed(3);
             }
+			
+			// Расчет U (Таблица 2.1)
+			if (numFloors && aptsPerFloor && population && numSections) {
+				let floorsVal = Number(String(numFloors).replace(',', '.'));
+				let aptsVal = Number(String(aptsPerFloor).replace(',', '.'));
+				let sectionsVal = Number(String(numSections).replace(',', '.'));
+				let popVal = Number(String(population).replace(',', '.'));
 
-            // Расчет U (Таблица 2.1)
-            if (numFloors && apt1k !== undefined && apt2k !== undefined && apt3k !== undefined  && apt4k !== undefined  && population && numSections) {
-                U = Math.ceil((Number(apt1k) + Number(apt2k) + Number(apt3k) + Number(apt4k)) * Number(numFloors) * Number(numSections) * Number(population));
-                let element = document.getElementById('t21-u');
-                if (element) element.textContent = U;
-            }
+				if (!Number.isNaN(floorsVal) && !Number.isNaN(aptsVal) && !Number.isNaN(sectionsVal) && !Number.isNaN(popVal)) {
+					U = Math.ceil(aptsVal * floorsVal * sectionsVal * popVal);
+					let element = document.getElementById('t21-u');
+					if (element) element.textContent = U;
+				}
+			}
 
-            // Расчет N (Таблица 2.2)
-            if (numFloors && apt1k !== undefined  && apt2k !== undefined  && apt3k !== undefined  && apt4k !== undefined  && dev1k !== undefined  && dev2k !== undefined  && dev3k !== undefined  && dev4k !== undefined  && numSections) {
-                N = Math.ceil((Number(dev1k) * Number(apt1k) + Number(dev2k) * Number(apt2k) + Number(dev3k) * Number(apt3k) + Number(dev4k) * Number(apt4k)) * Number(numFloors) * Number(numSections));
-                let element = document.getElementById('t22-n');
-                if (element) element.textContent = N;
-            }
+			// Расчет N (Таблица 2.2)
+			if (numFloors && devsPerFloor && aptsPerFloor && numSections) {
+				let floorsVal = Number(String(numFloors).replace(',', '.'));
+				let devsVal = Number(String(devsPerFloor).replace(',', '.'));
+				let aptsVal = Number(String(aptsPerFloor).replace(',', '.'));
+				let sectionsVal = Number(String(numSections).replace(',', '.'));
+
+				if (!Number.isNaN(floorsVal) && !Number.isNaN(devsVal) && !Number.isNaN(sectionsVal) && !Number.isNaN(aptsVal)) {
+					N = Math.ceil(devsVal * aptsVal * floorsVal * sectionsVal);
+					let element = document.getElementById('t22-n');
+					if (element) element.textContent = N;
+				}
+			}
 
             // Разделы 2.4.3 и 2.4.4
             if (U) {
